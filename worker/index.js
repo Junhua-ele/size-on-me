@@ -4,6 +4,9 @@ import { billingRoute } from "./billing.js";
 import { tryOnRoute } from "./try-on.js";
 
 const contactPath = "/api/contact";
+const contentSecurityPolicy =
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.google-analytics.com https://*.clarity.ms https://static.cloudflareinsights.com https://cloudflareinsights.com https://plausible.shipsolo.io; "
+  + "connect-src 'self' blob: data: https://www.googletagmanager.com https://*.google-analytics.com https://*.clarity.ms https://cloudflareinsights.com https://plausible.shipsolo.io";
 
 function json(data, status = 200) {
   return Response.json(data, { status, headers: { "Cache-Control": "no-store" } });
@@ -109,6 +112,7 @@ export default {
         ? "public, max-age=31536000, immutable"
         : "public, max-age=0, must-revalidate",
       "ETag": etag,
+      "Content-Security-Policy": contentSecurityPolicy,
     });
     if (["/account/", "/pricing/"].includes(pathname)) headers.set("Referrer-Policy", "no-referrer");
     if (request.headers.get("If-None-Match") === etag) return new Response(null, { status: 304, headers });
