@@ -2,8 +2,44 @@ import { assets } from "./assets.js";
 import { accountRoute } from "./accounts.js";
 import { billingRoute } from "./billing.js";
 import { tryOnRoute } from "./try-on.js";
+import siteConfig from "../lib/site-config.json";
 
 const contactPath = "/api/contact";
+
+// Analytics ids live only in lib/site-config.json; the worker just derives the
+// vendor origins the production CSP has to allow from that same config.
+const analyticsTags = siteConfig?.analyticsTags ?? {};
+
+const analyticsHosts = [
+  "https://www.googletagmanager.com",
+  "https://*.google-analytics.com",
+  "https://*.clarity.ms",
+  "https://static.cloudflareinsights.com",
+  "https://cloudflareinsights.com",
+];
+
+const plausibleSrc = analyticsTags.plausible?.src;
+if (typeof plausibleSrc === "string" && plausibleSrc) {
+  try {
+    const plausibleOrigin = new URL(plausibleSrc).origin;
+    if (!analyticsHosts.includes(plausibleOrigin)) analyticsHosts.push(plausibleOrigin);
+  } catch {
+    // A malformed configured URL simply contributes no extra CSP source.
+  }
+}
+
+// Preview and local hosts keep the responses they serve today (no CSP).
+const productionHosts = new Set(["sizechart2.com", "www.sizechart2.com"]);
+
+function contentSecurityPolicy(requestUrl) {
+  if (!productionHosts.has(requestUrl.hostname)) return null;
+  const vendors = analyticsHosts.join(" ");
+  return [
+    `script-src 'self' 'unsafe-inline' ${vendors}`,
+    `connect-src 'self' ${vendors}`,
+    `img-src 'self' data: blob: ${vendors}`,
+  ].join("; ");
+}
 
 function json(data, status = 200) {
   return Response.json(data, { status, headers: { "Cache-Control": "no-store" } });
@@ -110,6 +146,8 @@ export default {
         : "public, max-age=0, must-revalidate",
       "ETag": etag,
     });
+    const policy = contentSecurityPolicy(url);
+    if (policy) headers.set("Content-Security-Policy", policy);
     if (["/account/", "/pricing/"].includes(pathname)) headers.set("Referrer-Policy", "no-referrer");
     if (request.headers.get("If-None-Match") === etag) return new Response(null, { status: 304, headers });
     if (request.method === "HEAD") return new Response(null, { headers });
