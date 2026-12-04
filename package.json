@@ -1,0 +1,24 @@
+{
+  "name": "size-on-me",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview:try-on": "node scripts/preview-try-on.mjs",
+    "accounts:db": "wrangler d1 migrations apply DB --local --config wrangler.local.jsonc",
+    "accounts:dev": "npm run build && wrangler dev --ip 127.0.0.1 --port 8798 --config wrangler.local.jsonc"
+  },
+  "dependencies": {
+    "@waffo/pancake-ts": "0.29.0",
+    "jose": "^6.2.19",
+    "jspdf": "4.2.1",
+    "react": "19.2.7",
+    "react-dom": "19.2.7"
+  },
+  "devDependencies": {
+    "ali-oss": "^6.23.0",
+    "esbuild": "0.28.1",
+    "sharp": "^0.35.6",
+    "wrangler": "^4.171.0"
+  }
+}

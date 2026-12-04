@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /auth/
+Disallow: /ai-try-on/api/
+
+Sitemap: https://sizechart2.com/sitemap.xml

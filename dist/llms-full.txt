@@ -1,0 +1,242 @@
+# Size on Me
+
+> Compare bag, jewelry and garment dimensions on a body reference, or use the free international size chart to find one size from a worn size or measurements.
+
+# Size chart: find your size in US, UK and EU
+
+Source: https://sizechart2.com/size-charts/
+
+Use this international clothing size converter to match a size across US, UK, EU and other sizing systems. You can also start with body measurements or a garment that fits to get one reference size. The free lookup runs in your browser.
+
+## How to use the size chart
+
+Pick a category and destination market or brand, then choose the input that matches what you know.
+
+- What the tool needs: Choose a category, one starting point, and a destination country or brand. The lookup runs locally in your browser.
+- Convert a size you already wear: For a US to UK clothing size conversion, start with your known size and choose the UK as the destination. In the women’s dress reference, US 8 matches UK 12 and EU 40.
+- Find a clothing size from body measurements: Enter bust, waist and hip in cm or inches when you do not have a known size. For a women’s dress, 95 cm bust, 74 cm waist and 101 cm hip match UK 12 (M) in this reference.
+- Start with a garment that fits: Enter flat garment widths if that is what you have. The lookup doubles these widths before comparing them with the body chart.
+- A bra size is one size: For bras the band and the cup letter come back together, so a 34B stays 34B rather than being split into a band to buy and a cup to guess.
+- Sizes it covers: US, UK and EU labels are the common path. The same lookup also shows IT, FR, AU, JP and CN labels.
+
+## What the result tells you
+
+Three lines come back, and each one answers a different question you would otherwise ask in a second tab.
+
+- One size: The single size to buy in the country or brand you picked, never a range or two options to weigh.
+- Between two sizes: If your numbers land on a border, you get the larger size and the rule that chose it, so you can see why.
+- How the brand runs: For a brand we have checked, a note saying its clothing runs small or large, with the date we last checked it.
+- Where each line stands: The brand line only appears for a brand we have checked. For a country-only lookup you get two lines and are never shown a note about a brand you did not ask about.
+
+## What is covered
+
+Each category is read on its own terms, because a shirt and a pair of jeans do not share a scale.
+
+- Clothing, women and men: The charts cover women’s tops and dresses by bust, waist and hip, and men’s tops by chest and waist.
+- Jeans and trousers: Compare jeans waist labels across regions. A US waist 30 corresponds to UK 12, EU 40 and JP 76 in this chart.
+- Shoes: Foot length in cm matched to women's and men's US, UK and EU shoe sizes, the usual place a half size is lost in a conversion. A women's US 7 is UK 4.5 and EU 37.5; a men's US 9 is UK 8 and EU 42.5.
+- Bras: Band in inches or cm and cup letter, so a bra size stays one size rather than becoming two.
+- Kids: Children's clothing sizes from height and age, with the next size up named when a child sits between two.
+- Rings: Inside diameter and circumference in mm for a ring size you can check with a strip of paper.
+
+Standard rows the lookup reads, one label at a time
+
+| Category | US | UK | EU | JP | Size label | Source |
+| --- | --- | --- | --- | --- | --- | --- |
+| Women's tops | 8 | 12 | 40 | 13 | M | [Source](https://mysizecharts.com/clothing) |
+| Men's tops | 40 | 40 | 50 | — | M | [Source](https://mysizecharts.com/clothing) |
+| Women's jeans (waist) | 30 | 12 | 40 | 76 | — | [Source](https://worldsizechart.com/) |
+| Women's shoe | 7 | 4.5 | 37.5 | 24 | — | [Source](https://worldsizechart.com/) |
+| Men's shoe | 9 | 8 | 42.5 | 27 | — | [Source](https://worldsizechart.com/) |
+
+Last checked 2026-11-26.
+
+## When you are between two sizes
+
+A measurement that sits on the border is where most wrong orders come from, so the tool gives a rule instead of a shrug.
+
+- Clothing and coats: Take the larger size. A loose seam can be taken in; a tight one cannot be let out, and the bigger size keeps room to move.
+- Shoes: Take the larger size too, and measure both feet while standing, because most people have a longer foot on one side.
+- The answer stays one size: You never get told to try both. The larger size stands as the recommendation, and the rule is printed under it.
+- When you have fewer numbers: A worn size alone is enough to start from. Adding your own bust, waist and hip in cm or in moves the answer onto your body rather than another brand's label; [how to measure yourself](https://sizechart2.com/size-charts/about/) matters more than the conversion once you do.
+- When the two sizes differ by a whole scale: US, UK and EU pull apart as the numbers grow: a women's US 16 is UK 20 and EU 48, so a border case near the top of the range matters more than one near the bottom.
+
+## Brands size differently
+
+The same letter on two labels can sit two centimetres apart, so a size from one brand is a starting point, not a fact about another.
+
+- Run small or run large: Each listed brand has a sizing note from its published guide. The lookup uses one offset per brand across categories, so check the retailer’s guide for the specific item.
+- Sources and check dates: The guidance comes from the brand’s own size chart. The tool shows the date it was checked and links to the published guide. See the [sources and check dates](https://sizechart2.com/size-charts/about/).
+- Independence: Size on Me is an independent reference. Brand names identify the size charts being discussed.
+- The direction only moves one size: A runs-small or runs-large note adjusts the recommendation by one chart row, within the available range.
+
+Women's tops and dresses: the same label read across five regions, with the body measurement behind it
+
+| US | UK | EU | Italy | France | Bust (cm) | Source |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | 4 | 32 | 36 | 32 | 78 to 81 | [Source](https://mysizecharts.com/clothing) |
+| 2 | 6 | 34 | 38 | 34 | 82 to 85 | [Source](https://mysizecharts.com/clothing) |
+| 4 | 8 | 36 | 40 | 36 | 86 to 89 | [Source](https://mysizecharts.com/clothing) |
+| 6 | 10 | 38 | 42 | 38 | 90 to 93 | [Source](https://mysizecharts.com/clothing) |
+| 8 | 12 | 40 | 44 | 40 | 94 to 97 | [Source](https://mysizecharts.com/clothing) |
+| 10 | 14 | 42 | 46 | 42 | 98 to 101 | [Source](https://mysizecharts.com/clothing) |
+| 12 | 16 | 44 | 48 | 44 | 102 to 105 | [Source](https://mysizecharts.com/clothing) |
+| 14 | 18 | 46 | 50 | 46 | 106 to 110 | [Source](https://mysizecharts.com/clothing) |
+| 16 | 20 | 48 | 52 | 48 | 111 to 116 | [Source](https://mysizecharts.com/clothing) |
+| 18 | 22 | 50 | 54 | 50 | 117 to 122 | [Source](https://mysizecharts.com/clothing) |
+
+Last checked 2026-11-26.
+
+## Questions about the lookup
+
+### Is Size Chart free?
+
+Every lookup is free. It includes the recommended size, the rule for between two sizes and any applicable brand note. You can also copy, print or download the result.
+
+### Where does my measurement go when I type it in?
+
+The lookup runs inside your browser against a static table. The measurements you enter in the lookup are not uploaded. If you choose to share details through the feedback form, that message is stored so it can be reviewed.
+
+### Does the tool know the fit of a specific item?
+
+It reads published charts and shows whether a listed brand tends to run small or large. Check the retailer’s measurements for the particular item you intend to buy.
+
+### Where do the brand notes come from?
+
+Each brand note cites its published size guide and the date it was checked.
+
+### Can I use the tool without a ruler handy?
+
+Yes. Enter a size you already wear in a brand you know, and the tool translates it into the country or brand you are buying from. It is a starting point, and adding a bust, waist or hip measurement tightens the answer.
+
+### How current are the brand notes?
+
+Each note carries the date its chart was checked. Consult the retailer’s own chart for the latest information.
+
+### Can I print or copy my result?
+
+Yes. Copy the result as text, download a PDF or print it. The result includes the size, the reason it was chosen and the date its chart was checked.
+
+### How accurate is a size from another brand's label?
+
+Less accurate than your own numbers. Labels are the least standardised measure in clothing, which is where vanity sizing comes from, so a translated label is an estimate and a measured bust, waist and hip is the stronger input.
+
+### How do conversions between US, UK and EU work?
+
+In the women’s clothing table, standard UK labels are four above US labels and EU labels are 32 above US labels. Other categories use their own lookup rows.
+
+### How do I measure myself?
+
+Measure bust over the fullest part, waist at the narrowest point of the torso and hip at the fullest part of the seat, tape level all round, in cm or inches. Put those three into the tool for clothing, or a foot length for shoes.
+
+# Size chart data sources
+
+Source: https://sizechart2.com/size-charts/about/
+
+Size Chart is a sizing reference for anyone standing between two sizes in an unfamiliar system, or in a brand they have never bought before. It answers one question at a time: given a worn size or measurements, which single size should you order in this country or this brand.
+
+## Where the sizing data comes from
+
+The lookup uses published standard reference charts and size guides from the listed brands. Each source is shown with the recorded check date.
+
+- Ring size and kids: Ring sizing uses circumference in millimetres. Enter the inside diameter or circumference of a ring that fits. Kids’ clothing sizes use height or a height estimate based on age.
+
+## How a result is made
+
+Enter a worn size, body measurements in cm or in, or flat garment measurements. Choose the country or brand you are shopping from. The page matches that input to a chart row in your browser and recommends one size.
+
+- Where the numbers go: The match happens in your browser, and no figure you enter is sent anywhere to produce it.
+
+## Published size guides
+
+- [MySizeCharts, clothing size chart](https://mysizecharts.com/clothing): Last checked 2026-11-26.
+- [WorldSizeChart, women's jeans](https://worldsizechart.com/): Last checked 2026-11-26.
+- [WorldSizeChart, shoe size chart](https://worldsizechart.com/): Last checked 2026-11-26.
+- [Zara, size guide](https://www.zara.com/uk/en/size-guide.html): Last checked 2026-11-26.
+- [H&M, size guide](https://www2.hm.com/en_gb/customer-service/sizeguide/women.html): Last checked 2026-11-26.
+- [Uniqlo, women's size chart](https://www.uniqlo.com/uk/en/sizechart/women): Last checked 2026-11-26.
+- [Gap, women's size chart](https://www.gap.co.uk/browse/info.do?cid=6104): Last checked 2026-11-26.
+
+## What the size chart covers
+
+The chart converts sizing systems and estimates fit from measurements. Retailers publish their own product dimensions and fit information.
+
+- Manual measurement: Enter measurements or a worn size directly in the calculator.
+- Retailer information: Consult the seller for availability, pricing, delivery and the fit of a particular garment.
+- Regional labels: The calculator shows the chart’s answer for your chosen region or brand alongside the equivalent labels for other regions.
+
+## Who runs Size on Me
+
+Size on Me is an independent sizing reference.
+
+- Why it exists: Because one dress can be a UK 12, a US 8 and an EU 40. A chart that stops at the number makes a fitting-room call from bad information.
+- Reaching the owner: Use the [contact page](https://sizechart2.com/contact/) to report a wrong answer, suggest a brand or request deletion of details you sent through the form.
+- Brand names and independence: Brand names here name the chart being converted and nothing more. No brand reviewed this copy or paid for its place, so each sizing is the brand's own rather than ours.
+
+## Questions about the lookup
+
+### Why do some brands run small or large?
+
+Brands use different patterns and sizing ranges. The tool applies one adjustment per brand. Check the retailer’s chart for the fit of a particular line or item.
+
+### What happens when a brand changes its chart?
+
+The notes show the date each published chart was checked. Consult the retailer’s chart for its current measurements and use the [feedback form](https://sizechart2.com/contact/) to flag a change.
+
+### What does the browser-based match mean for privacy?
+
+The page calculates the size in your browser. Measurements typed into the lookup stay on your device. Details you choose to send through feedback are stored so the report can be reviewed.
+
+# Contact Size on Me
+
+Source: https://sizechart2.com/contact/
+
+Write to Size on Me about a size that looks wrong, a brand or region we do not cover, or a visual preview. For a visual preview, include the comparison link and the product’s published dimensions.
+
+## What to include
+
+For questions about how a size is calculated, see the [size chart sources](https://sizechart2.com/size-charts/about/).
+
+- A size answer that looks wrong: Send the category, the measurements you entered in cm or in, the country or brand you chose, and the size you expected. The reply says which step disagreed.
+- A brand or country not listed: Name the brand, the category you shop in, and the brand's published chart if you can paste it. That chart, with its own measurements, is what a brand sizing note is built from.
+- A privacy or deletion request: Identify the message and email address you used to send it.
+
+## Orders and item sizing
+
+The site converts published measurements into one size and does not sell, ship, alter or exchange clothing; an order belongs to the shop that took it, which is also where a return is decided.
+
+- Returns and exchanges: The retailer handles order numbers, delivery and garment faults. A right size from a chart does not guarantee a fit in a particular cut.
+- Changing a brand's sizing: We cannot change how a brand labels its clothes. If a garment you own fits differently from the chart, send the measurement and the chart is read again.
+
+## How messages are handled
+
+The form stores your message so it can be reviewed.
+
+- What is kept: A message is kept so a reply can refer to it and a fixed answer can be traced back to the report. Nothing you send is published, and you can ask for it to be deleted at any time.
+
+# Related site resources
+
+## Visual sizing tools and try-on examples
+
+- [Size charts and on-body previews](https://sizechart2.com/): See how a bag, necklace or garment measures up on you. Enter product dimensions or paste a listing and compare at the same scale.
+- [Handbag Size Visualizer](https://sizechart2.com/bag-size-visualizer/): Compare handbag sizes on the same body reference. Enter bag dimensions, strap drop or total strap length to preview crossbody or shoulder fit.
+- [Necklace Length Visualizer](https://sizechart2.com/necklace-length-visualizer/): Compare 16-inch and 18-inch necklace lengths on an adjustable neck. See where chains and pendants fall and check common lengths in inches and cm.
+- [Bracelet & Bangle Size Guide](https://sizechart2.com/bracelet-size-guide/): Use wrist circumference for a flexible bracelet and inside diameter for a rigid bangle. For rigid designs, measure around the widest point of your hand with the thumb tucked.
+- [Earring Size Visualizer](https://sizechart2.com/earring-size-visualizer/): Use the diameter for a hoop or stud, and measure the full drop from piercing to bottom for a dangling design.
+- [Ring Size Guide](https://sizechart2.com/ring-size-guide/): Measure the inside diameter of a ring that fits, or enter your finger circumference in My measurements. Check the seller’s own sizing chart before ordering.
+- [Clothing Length Visualizer](https://sizechart2.com/clothing-length-visualizer/): Preview dress length by height and see where the hem lands. Compare lengths for dresses, tops, skirts and pants on an adjustable body reference.
+- [Jewelry Size Visualizer](https://sizechart2.com/jewelry-size-visualizer/): Preview pendant, earring, bracelet and ring dimensions.
+- [AI Virtual Try-On](https://sizechart2.com/ai-try-on/): Preview clothing, bags and jewelry on your photo or browse before-and-after examples.
+
+## Measurement guides and methodology
+
+- [How to measure strap drop](https://sizechart2.com/guides/strap-drop/): Learn how to measure crossbody strap drop, how it differs from total strap length and how to read both measurements on a handbag listing.
+- [How to measure a necklace](https://sizechart2.com/guides/necklace-length/): Unfasten the chain, lay it flat, and measure the wearable length from clasp to closing ring.
+- [How to measure garment length](https://sizechart2.com/guides/garment-length/): For shoulder-to-hem length, lay the garment flat and measure from the shoulder point stated by the retailer.
+- [Methodology](https://sizechart2.com/methodology/): How Size on Me estimates item proportions and placement.
+
+## Pricing and policies
+
+- [Pricing](https://sizechart2.com/pricing/): Compare Free, Plus and Pro for size comparisons and AI photo try-on for bags, clothing and jewelry.
+- [Terms of Service](https://sizechart2.com/terms/): Terms for using Size on Me, including subscriptions, cancellations and refunds.
+- [Acceptable Use Policy](https://sizechart2.com/acceptable-use/): Size on Me AI try-on content standards, moderation, reporting and enforcement.

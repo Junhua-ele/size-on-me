@@ -1,0 +1,14 @@
+{
+  "name": "size-on-me-local",
+  "main": "dist/server/index.js",
+  "compatibility_date": "2026-11-30",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "size-on-me-local",
+      // Placeholder ID for Wrangler's local D1 only.
+      "database_id": "62ac795a-e34c-4dad-ae45-082497af6398",
+      "migrations_dir": "drizzle"
+    }
+  ]
+}

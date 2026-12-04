@@ -1,0 +1,14 @@
+Size on Me fitting avatar
+Source assets released under CC0 1.0 by the MakeHuman project.
+Core base mesh, skeletal weights and adult feminine shape targets:
+https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data
+https://github.com/makehumancommunity/makehuman/blob/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/LICENSE.md
+
+System asset pack: female_casualsuit01, shoes01, ponytail01, high-poly eyes,
+brown eye texture and young_caucasian_female2 skin texture.
+https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html
+https://files2.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Adapted to a standing pose with a compact indexed mesh and resized textures.
+The project's scripts/bake-avatar.mjs reproduces the mesh conversion.

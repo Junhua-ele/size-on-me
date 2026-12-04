@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Virtual Try-On for Clothes, Bags &amp; Jewelry | Size on Me</title>
+  <meta name="description" content="Try clothes, bags and jewelry on your own photo with Size on Me. Browse before-and-after examples and learn which photos work best.">
+  <link rel="canonical" href="https://sizechart2.com/ai-try-on/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Size on Me">
+  <meta property="og:title" content="AI Virtual Try-On for Clothes, Bags &amp; Jewelry">
+  <meta property="og:description" content="Try clothes, bags and jewelry on your own photo or explore examples from Size on Me.">
+  <meta property="og:url" content="https://sizechart2.com/ai-try-on/">
+  <meta property="og:image" content="https://sizechart2.com/ai-try-on/gallery/olive-knit-top-try-on.jpg">
+  <meta property="og:image:alt" content="AI virtual try-on of an olive knit top on a sample model">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Size on Me AI Virtual Try-On",
+    "url": "https://sizechart2.com/ai-try-on/",
+    "description": "AI virtual try-on for clothes, bags and jewelry with before-and-after examples.",
+    "applicationCategory": "LifestyleApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "en",
+    "publisher": { "@type": "Organization", "name": "Size on Me", "url": "https://sizechart2.com/" },
+    "image": [
+      "https://sizechart2.com/ai-try-on/gallery/olive-knit-top-try-on.jpg",
+      "https://sizechart2.com/ai-try-on/gallery/cognac-crossbody-bag-try-on.jpg",
+      "https://sizechart2.com/ai-try-on/gallery/gold-hoop-earrings-try-on.jpg"
+    ],
+    "featureList": ["Clothing try-on", "Bag try-on", "Jewelry try-on", "Automatic pose selection", "Option to keep the pose from your photo"]
+  }
+  </script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="./try-on.css">
+  <!-- local-try-on-script --><script type="module" src="./try-on.mjs"></script><!-- /local-try-on-script -->
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <!-- local-try-on-header --><header><div class="wrap bar"><a class="brand" href="/">Size on Me</a><a class="back" href="/">Back to size tools</a></div></header><!-- /local-try-on-header -->
+  <main class="wrap try-on" id="main">
+    <h1>AI Virtual Try-On</h1>
+    <p class="intro">Preview clothing, jewelry and bags on your own photo.</p>
+    <p>Powered by <a href="https://help.aliyun.com/en/aidge/api-aidge-2026-04-28-aitryon">Alibaba Cloud Aidge AiTryOn</a>. Read our <a href="/acceptable-use/">Acceptable Use Policy</a>.</p>
+    <nav class="try-on-nav" aria-label="On this page"><a href="#examples">See examples</a><a href="#how-it-works">How it works</a></nav>
+    <!-- local-try-on-workbench -->
+    <section id="imported-comparison" class="imported-comparison" aria-labelledby="imported-heading" hidden>
+      <h2 id="imported-heading">Your size comparison</h2>
+      <ul id="imported-specs"></ul>
+      <a id="return-comparison" href="/">Back to my size comparison</a>
+    </section>
+    <div class="workbench">
+      <div>
+      <form id="preview-unlock" class="preview-unlock" hidden>
+        <label for="preview-key">Local preview access key</label>
+        <input id="preview-key" type="password" autocomplete="off" minlength="32" maxlength="128" required>
+        <button type="submit">Unlock preview</button>
+      </form>
+      <p id="preview-access-status" class="status" role="status" hidden></p>
+      <form id="try-on">
+        <fieldset id="inputs" disabled>
+          <legend>Reference photos</legend>
+          <label for="person" class="upload"><span>Your photo</span><small>Use a clear photo in good light.</small>
+            <input id="person" name="person" type="file" accept="image/jpeg,image/png,image/webp" required>
+          </label>
+          <fieldset class="category-picker">
+            <legend>Product type</legend>
+            <label><input type="radio" name="category" value="clothing" checked><span>Clothing</span></label>
+            <label><input type="radio" name="category" value="jewelry"><span>Jewelry</span></label>
+            <label><input type="radio" name="category" value="bag"><span>Bag</span></label>
+          </fieldset>
+          <label for="style" class="setting">Item type <select id="style" name="style"></select></label>
+          <label for="primary-item" class="setting" id="primary-item-field" hidden>Product photo for <select id="primary-item"></select></label>
+          <fieldset class="pose-picker" aria-describedby="pose-hint">
+            <legend>Result pose</legend>
+            <label class="keep-pose"><input type="checkbox" name="keepPose" id="keep-pose" value="1"> Keep the pose from my photo</label>
+            <small id="pose-hint">By default, we choose a pose for your item type.</small>
+          </fieldset>
+          <label for="product" class="upload"><span>Product photo</span><small id="product-hint"></small>
+            <input id="product" name="product" type="file" accept="image/jpeg,image/png,image/webp" required>
+          </label>
+          <figure id="product-thumb" class="product-thumb" hidden><img id="product-preview" alt="Selected product photo"><figcaption id="product-name"></figcaption></figure>
+          <details id="second-item-panel" class="second-item-panel" hidden>
+            <summary>Compare a second product photo</summary>
+            <p>Use a separate photo for a different product. The two results use the same photo of you and keep your pose. Compare measured sizes in the size tool.</p>
+            <label for="secondary-item" class="setting" id="secondary-item-field" hidden>Second product photo for <select id="secondary-item"></select></label>
+            <label for="second-style" class="setting" id="second-style-field" hidden>Second item type <select id="second-style"></select></label>
+            <label for="second-product" class="upload"><span>Second product photo</span><input id="second-product" type="file" accept="image/jpeg,image/png,image/webp"></label>
+            <figure id="second-product-thumb" class="product-thumb" hidden><img id="second-product-preview" alt="Selected second product photo"><figcaption id="second-product-name"></figcaption></figure>
+            <button id="remove-second-photo" type="button" hidden>Remove second photo</button>
+          </details>
+          <label class="keep-pose consent"><input id="photo-consent" type="checkbox" required> I have permission from each person shown and the right to use the photos. I agree to the <a href="/acceptable-use/">Acceptable Use Policy</a>.</label>
+          <small>Alibaba Cloud checks uploaded and generated images for unsafe content. Uploads are stored temporarily for processing.</small>
+        </fieldset>
+        <div class="actions submit">
+          <button class="solid" id="generate" type="submit" disabled>Generate try-on</button>
+          <button id="cancel" type="button" hidden>Cancel</button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </form>
+      </div>
+      <section class="result" aria-labelledby="preview-heading" id="results">
+        <div class="result-heading"><h2 id="preview-heading">Preview</h2><a id="download" download hidden>Download image</a></div>
+        <div class="comparison">
+          <figure><figcaption>Your photo</figcaption><div class="photo"><img id="person-preview" alt="Uploaded reference photo" hidden><p id="person-empty">Your photo appears here</p></div></figure>
+          <figure><figcaption id="first-result-caption">AI try-on</figcaption><div class="photo output"><img id="generated" alt="Generated try-on preview" hidden><p id="result-empty">Generate to see the result</p></div></figure>
+          <figure id="second-result" hidden><figcaption><span id="second-result-caption"></span> <a id="second-download" download>Download image</a></figcaption><div class="photo output"><img id="second-generated" alt="Generated second product try-on preview" hidden></div></figure>
+        </div>
+        <small>AI-generated images show styling. Use the size tools to check measurements.</small>
+      </section>
+    </div>
+    <!-- /local-try-on-workbench -->
+    <section id="examples" class="examples" aria-labelledby="examples-heading">
+      <h2 id="examples-heading">AI try-on gallery</h2>
+      <p>Compare each product photo with its Aidge try-on result on a <a href="./gallery/sample-model.jpg">sample model</a>. The model and product photos were created for this demo.</p>
+      <div class="example-grid">
+        <article class="example" id="clothing-example">
+          <h3>Clothing <span>Olive knit top</span></h3>
+          <div class="example-pair">
+            <figure><img src="./gallery/olive-knit-top.jpg" width="640" height="640" loading="lazy" decoding="async" alt="Olive green short-sleeve knit top laid flat"><figcaption>Product photo</figcaption></figure>
+            <figure><img src="./gallery/olive-knit-top-try-on.jpg" width="720" height="1080" loading="lazy" decoding="async" alt="Sample model wearing the olive knit top in an AI try-on result"><figcaption>AI try-on</figcaption></figure>
+          </div>
+          <p>A front-facing photo makes it easier to see the sleeves, neckline and hem.</p>
+          <a href="/clothing-length-visualizer/">Compare garment lengths</a>
+        </article>
+        <article class="example" id="bag-example">
+          <h3>Bags <span>Cognac crossbody bag</span></h3>
+          <div class="example-pair">
+            <figure><img src="./gallery/cognac-crossbody-bag.jpg" width="640" height="640" loading="lazy" decoding="async" alt="Cognac crescent bag with its full adjustable strap visible"><figcaption>Product photo</figcaption></figure>
+            <figure><img src="./gallery/cognac-crossbody-bag-try-on.jpg" width="720" height="1080" loading="lazy" decoding="async" alt="AI try-on showing a cognac crossbody bag on a sample model"><figcaption>AI try-on</figcaption></figure>
+          </div>
+          <p>Include the full strap in the product photo so the preview can show how the bag is carried.</p>
+          <a href="/bag-size-visualizer/">Compare bag dimensions and strap drop</a>
+        </article>
+        <article class="example" id="jewelry-example">
+          <h3>Jewelry <span>Gold hoop earrings</span></h3>
+          <div class="example-pair">
+            <figure><img src="./gallery/gold-hoop-earrings.jpg" width="640" height="640" loading="lazy" decoding="async" alt="Two polished gold huggie hoop earrings on an ivory surface"><figcaption>Product photo</figcaption></figure>
+            <figure><img src="./gallery/gold-hoop-earrings-try-on.jpg" width="720" height="1080" loading="lazy" decoding="async" alt="AI try-on showing a gold hoop earring on the sample model"><figcaption>AI try-on</figcaption></figure>
+          </div>
+          <p>Keep your ears, neckline or wrist visible, depending on the jewelry you’re trying.</p>
+          <a href="/jewelry-size-visualizer/">Compare jewelry dimensions</a>
+        </article>
+      </div>
+    </section>
+    <section id="how-it-works" class="try-on-guide" aria-labelledby="guide-heading">
+      <h2 id="guide-heading">How AI virtual try-on works</h2>
+      <ol>
+        <li>Upload a well-lit photo that shows the area where you’ll wear the item.</li>
+        <li>Choose an item type and upload a clear photo of one product.</li>
+        <li>Generate a preview. The tool chooses a pose for your item unless you opt to keep the pose from your photo.</li>
+      </ol>
+      <div class="try-on-answers">
+        <h3>What can I try on?</h3>
+        <p>You can try on tops, bottoms, dresses, outerwear, bags, necklaces, earrings and bracelets.</p>
+        <h3>Can virtual try-on tell me what size to order?</h3>
+        <p>Virtual try-on previews styling and approximate placement. Use the <a href="/size-charts/">size charts</a>, product measurements and the retailer’s fit guidance to choose a size.</p>
+        <h3>Which photos work best?</h3>
+        <p>Choose a well-lit photo with the relevant body area visible and a product photo with a plain background. Upload JPG, PNG or WebP images up to 8 MB each, with both sides at least 256 pixels after resizing.</p>
+        <h3>How are my photos processed?</h3>
+        <p>Alibaba Cloud Content Moderation checks both uploads before generation and checks results before they are shown. See the <a href="/privacy/">Privacy Policy</a> for how we handle temporary photos and the <a href="/acceptable-use/#reporting">reporting policy</a> to report a result.</p>
+      </div>
+    </section>
+    <nav class="try-on-size-links" aria-label="Size and measurement tools">
+      <h2>Check sizes and measurements</h2>
+      <ul>
+        <li><a href="/bag-size-visualizer/">Bag size visualizer</a></li>
+        <li><a href="/clothing-length-visualizer/">Clothing length visualizer</a></li>
+        <li><a href="/necklace-length-visualizer/">Necklace length visualizer</a></li>
+        <li><a href="/earring-size-visualizer/">Earring size visualizer</a></li>
+        <li><a href="/bracelet-size-guide/">Bracelet and bangle size guide</a></li>
+        <li><a href="/ring-size-guide/">Ring size guide</a></li>
+        <li><a href="/size-charts/">Size charts and conversions</a></li>
+      </ul>
+    </nav>
+  </main>
+  <footer><div class="wrap"><small>AI try-on workflow and pose references from <a href="https://github.com/atuizz/posewear">PoseWear</a> · <a href="./LICENSE-PoseWear.txt">Workflow license</a></small></div></footer>
+</body>
+</html>
+

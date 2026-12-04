@@ -1,0 +1,38 @@
+# Size on Me
+
+> Compare bag, jewelry and garment dimensions on a body reference, or use the free international size chart to find one size from a worn size or measurements.
+
+## Size chart, sources and feedback
+
+- [Size Chart: Find Your Size in US, UK and EU](https://sizechart2.com/size-charts/): Convert US, UK and EU clothing sizes or estimate a size from bust, waist and hip measurements. See the matched reference row and any brand sizing note.
+- [Size chart data sources: About](https://sizechart2.com/size-charts/about/): See where Size on Me gets its sizing tables and brand guidance, how a size recommendation is made, and who runs the site.
+- [Contact Size on Me: Send a Message About a Size](https://sizechart2.com/contact/): Report a size result, suggest a missing brand or region, ask about your data, or flag an issue with a visual size comparison.
+
+## Visual sizing tools and try-on examples
+
+- [Size charts and on-body previews](https://sizechart2.com/): See how a bag, necklace or garment measures up on you. Enter product dimensions or paste a listing and compare at the same scale.
+- [Handbag Size Visualizer](https://sizechart2.com/bag-size-visualizer/): Compare handbag sizes on the same body reference. Enter bag dimensions, strap drop or total strap length to preview crossbody or shoulder fit.
+- [Necklace Length Visualizer](https://sizechart2.com/necklace-length-visualizer/): Compare 16-inch and 18-inch necklace lengths on an adjustable neck. See where chains and pendants fall and check common lengths in inches and cm.
+- [Bracelet & Bangle Size Guide](https://sizechart2.com/bracelet-size-guide/): Use wrist circumference for a flexible bracelet and inside diameter for a rigid bangle. For rigid designs, measure around the widest point of your hand with the thumb tucked.
+- [Earring Size Visualizer](https://sizechart2.com/earring-size-visualizer/): Use the diameter for a hoop or stud, and measure the full drop from piercing to bottom for a dangling design.
+- [Ring Size Guide](https://sizechart2.com/ring-size-guide/): Measure the inside diameter of a ring that fits, or enter your finger circumference in My measurements. Check the seller’s own sizing chart before ordering.
+- [Clothing Length Visualizer](https://sizechart2.com/clothing-length-visualizer/): Preview dress length by height and see where the hem lands. Compare lengths for dresses, tops, skirts and pants on an adjustable body reference.
+- [Jewelry Size Visualizer](https://sizechart2.com/jewelry-size-visualizer/): Preview pendant, earring, bracelet and ring dimensions.
+- [AI Virtual Try-On](https://sizechart2.com/ai-try-on/): Preview clothing, bags and jewelry on your photo or browse before-and-after examples.
+
+## Measurement guides and methodology
+
+- [How to measure strap drop](https://sizechart2.com/guides/strap-drop/): Learn how to measure crossbody strap drop, how it differs from total strap length and how to read both measurements on a handbag listing.
+- [How to measure a necklace](https://sizechart2.com/guides/necklace-length/): Unfasten the chain, lay it flat, and measure the wearable length from clasp to closing ring.
+- [How to measure garment length](https://sizechart2.com/guides/garment-length/): For shoulder-to-hem length, lay the garment flat and measure from the shoulder point stated by the retailer.
+- [Methodology](https://sizechart2.com/methodology/): How Size on Me estimates item proportions and placement.
+
+## Pricing and policies
+
+- [Pricing](https://sizechart2.com/pricing/): Compare Free, Plus and Pro for size comparisons and AI photo try-on for bags, clothing and jewelry.
+- [Terms of Service](https://sizechart2.com/terms/): Terms for using Size on Me, including subscriptions, cancellations and refunds.
+- [Acceptable Use Policy](https://sizechart2.com/acceptable-use/): Size on Me AI try-on content standards, moderation, reporting and enforcement.
+
+## Extended reference
+
+- [Size chart, data sources and feedback page text with related resources](https://sizechart2.com/llms-full.txt)
