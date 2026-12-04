@@ -6,9 +6,15 @@ import { tryOnTypes } from "./dist/try-on-context.mjs";
 import { pricingPage } from "./pricing.mjs";
 import { garmentMeasuringGuide, necklaceLengths, strapDropDiagram, toolSeo } from "./seo-content.mjs";
 import { acceptableUseContent, supportLink, termsContent } from "./policies.mjs";
+import { analyticsTagsScript } from "./lib/analytics-tags.mjs";
 
 const origin=new URL(process.argv[2]||"https://sizechart2.com").origin;
 const site="Size on Me";
+const analyticsLoader=analyticsTagsScript();
+const withAnalytics=html=>{
+ if(!analyticsLoader||html.includes("data-analytics-loader")||!html.includes("</head>")) return html;
+ return html.replace("</head>",()=>analyticsLoader+"</head>");
+};
 const paths={bags:"/bag-size-visualizer/",jewelry:"/jewelry-size-visualizer/",clothing:"/clothing-length-visualizer/"};
 const guideData=[
  ["strap-drop","How to measure strap drop","Hang the bag from its strap. Measure straight down from the inside peak of the strap to the top edge of the bag. For an adjustable strap, measure both ends of the range. For crossbody placement, measure the vertical drop from your shoulder to the top of a reference bag while wearing it the same way.","bag"],
@@ -53,7 +59,7 @@ function page(route,title,desc,content,tool="",index=true){
  const siteVerification = route === "/" && origin === "https://sizechart2.com"
   ? '<meta name="waffo-verify" content="2829a14ec36a60a33685b57537a6a2e3">' : "";
  const schema=metadata?lookupMetadata(route,origin,site):(tool&&tool!=="compare")?'<script type="application/ld+json">'+JSON.stringify({"@context":"https://schema.org","@type":"WebApplication",name:title,description:desc,applicationCategory:"LifestyleApplication",operatingSystem:"Any",offers:{"@type":"Offer",price:0,priceCurrency:"USD"}})+'</script>':"";
- writeFileSync(dir+"index.html",'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+(metadata?escapeHtml(title):title)+' | '+site+'</title><meta name="description" content="'+(metadata?escapeHtml(desc):desc)+'">'+(index?(origin?'<link rel="canonical" href="'+origin+route+'">':""):'<meta name="robots" content="noindex">')+'<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">'+(route==="/pricing/"?'<link rel="stylesheet" href="/pricing.css">':"")+(lookup||route.startsWith("/size-charts/")||route==="/contact/"?'<link rel="stylesheet" href="/size-lookup.css">':"")+schema+siteVerification+'</head><body data-tool="'+tool+'"><a href="#main" class="skip">Skip to content</a>'+siteHeader(route)+'<main class="wrap" id="main">'+content+'</main>'+siteFooter()+profile+sharing+'<script type="module" src="/app.mjs"></script>'+(lookup?'<script type="module" src="/lookup-assets/client.js"></script>':'')+(route==="/contact/"?'<script type="module" src="/site-feedback.mjs"></script>':'')+'</body></html>');
+ writeFileSync(dir+"index.html",withAnalytics('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+(metadata?escapeHtml(title):title)+' | '+site+'</title><meta name="description" content="'+(metadata?escapeHtml(desc):desc)+'">'+(index?(origin?'<link rel="canonical" href="'+origin+route+'">':""):'<meta name="robots" content="noindex">')+'<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">'+(route==="/pricing/"?'<link rel="stylesheet" href="/pricing.css">':"")+(lookup||route.startsWith("/size-charts/")||route==="/contact/"?'<link rel="stylesheet" href="/size-lookup.css">':"")+schema+siteVerification+'</head><body data-tool="'+tool+'"><a href="#main" class="skip">Skip to content</a>'+siteHeader(route)+'<main class="wrap" id="main">'+content+'</main>'+siteFooter()+profile+sharing+'<script type="module" src="/app.mjs"></script>'+(lookup?'<script type="module" src="/lookup-assets/client.js"></script>':'')+(route==="/contact/"?'<script type="module" src="/site-feedback.mjs"></script>':'')+'</body></html>'));
 }
 const hero=(title,subtitle)=>'<div class="hero"><div><h1>'+title+'</h1><p>'+subtitle+'</p></div><p class="hero-aside">Compare product dimensions on the same body reference.</p></div>';
 const studio=(title,subtitle,more,previewTitle=kinds.bag.title)=>hero(title,subtitle)+'<nav class="category" aria-label="Preview categories">'+categories+'</nav><div id="tool">'+workspace(previewTitle)+'</div>'+more;
@@ -132,7 +138,7 @@ const tryOnLanding=readFileSync('ai-try-on/index.html','utf8')
  .replace('<div class="workbench">', '<div class="workbench" hidden>')
  .replace(/<footer><div class="wrap">([\s\S]*?)<\/div><\/footer>/, (_, contents) => siteFooter(contents))
  .replaceAll('https://sizechart2.com',origin);
-writeFileSync('dist/ai-try-on/index.html',tryOnLanding);
+writeFileSync('dist/ai-try-on/index.html',withAnalytics(tryOnLanding));
 for(const name of ['try-on.css','try-on.mjs','LICENSE-PoseWear.txt',...readdirSync('ai-try-on/gallery').filter(name=>name.endsWith('.jpg')).map(name=>'gallery/'+name)]){
  copyFileSync('ai-try-on/'+name,'dist/ai-try-on/'+name);
 }
