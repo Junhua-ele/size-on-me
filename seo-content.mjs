@@ -112,5 +112,5 @@ export const garmentMeasuringGuide = `<p>Use the starting point named in the ret
   <p>For a skirt measured from the waist, start at the top of the waistband and measure to the bottom edge. Note whether the retailer uses the front, back or side for an uneven hem.</p>
   <h2>Inseam vs. outseam</h2>
   <p>Measure the inseam from the crotch seam down the inside leg to the hem. Measure the outseam from the top of the waistband down the outside leg to the hem. Select the same starting point in the visualizer.</p>
-  <p><a href="/clothing-length-visualizer/#garment-sizer">Open the clothing length visualizer and garment sizer to see where the same garment length falls at two heights</a>.</p>`;
+  <p><a href="/clothing-length-visualizer/">Open the clothing length visualizer and garment sizer to see where the same garment length falls at two heights</a>.</p>`;
 
