@@ -1,10 +1,10 @@
 import { copyFileSync,mkdirSync,readdirSync,readFileSync,writeFileSync } from "node:fs";
 import { build as bundle } from "esbuild";
 import { escapeHtml,lookupAbout,lookupDiscovery,lookupFeedback,lookupMetadata,lookupPage,lookupPages } from "./size-lookup/content.mjs";
-import { kinds,ringSizes } from "./dist/model.mjs";
+import { anchors,kinds,ringSizes } from "./dist/model.mjs";
 import { tryOnTypes } from "./dist/try-on-context.mjs";
 import { pricingPage } from "./pricing.mjs";
-import { garmentMeasuringGuide, necklaceLengths, strapDropDiagram, toolSeo } from "./seo-content.mjs";
+import { garmentMeasuringGuide, handbagSizeVisualizer, necklaceLengths, strapDropDiagram, toolSeo } from "./seo-content.mjs";
 import { acceptableUseContent, supportLink, termsContent } from "./policies.mjs";
 
 const origin=new URL(process.argv[2]||"https://sizechart2.com").origin;
@@ -57,7 +57,18 @@ function page(route,title,desc,content,tool="",index=true){
 }
 const hero=(title,subtitle)=>'<div class="hero"><div><h1>'+title+'</h1><p>'+subtitle+'</p></div><p class="hero-aside">Compare product dimensions on the same body reference.</p></div>';
 const studio=(title,subtitle,more,previewTitle=kinds.bag.title)=>hero(title,subtitle)+'<nav class="category" aria-label="Preview categories">'+categories+'</nav><div id="tool">'+workspace(previewTitle)+'</div>'+more;
-page("/","Size charts and on-body previews","See how a bag, necklace or garment measures up on you. Enter product dimensions or paste a listing and compare at the same scale.",studio('See how it <i>sizes up</i> on you.','Compare bags, jewelry and clothing on a body reference you can adjust to your measurements.', '<p class="sizing-lookup-link"><a href="/size-charts/">Convert clothing, shoe and ring sizes</a></p>'+guides()),"bag");
+// The home page reads its section order from size-lookup/home.json, so the order can change without touching this file.
+const homeContent=JSON.parse(readFileSync(new URL("./size-lookup/home.json",import.meta.url),"utf8"));
+const homeIsTool=section=>section.id==="tool"||/^tool\b/i.test(section.title??"");
+const homeToolBlock=studio('See how it <i>sizes up</i> on you.','Compare bags, jewelry and clothing on a body reference you can adjust to your measurements.','<p class="sizing-lookup-link"><a href="/size-charts/">Convert clothing, shoe and ring sizes</a></p>',kinds.bag.title);
+const homeNotesBlock=section=>'<section class="guides" id="'+escapeHtml(section.id)+'"><h2>'+escapeHtml(section.title)+'</h2>'
+ +(section.body?'<p>'+escapeHtml(section.body)+'</p>':'')
+ +(section.items?.length?'<ul>'+section.items.map(({title,body})=>'<li><strong>'+escapeHtml(title)+'</strong>: '+escapeHtml(body)+'</li>').join("")+'</ul>':'')
+ +(section.table?'<p><a href="/size-charts/#'+escapeHtml(section.id)+'">See the full table on the size chart page</a></p>':'')
+ +'</section>';
+const homeBlocks=homeContent.sections.map(section=>homeIsTool(section)?homeToolBlock:homeNotesBlock(section));
+if(!homeContent.sections.some(homeIsTool))homeBlocks.unshift(homeToolBlock);
+page("/","Size charts and on-body previews","See how a bag, necklace or garment measures up on you. Enter product dimensions or paste a listing and compare at the same scale.",homeBlocks.join("")+guides(),"bag");
 const strapGuidePath="/guides/strap-drop/";
 const crossbodyExampleId="crossbody-example";
 const crossbodyExampleRows=kinds.bag.demo.slice(0,2).map(({width,height,depth,drop},index)=>
@@ -82,6 +93,51 @@ for(const [key,k] of Object.entries(kinds)){
  const extra=key==="bag"?crossbodyExample:seo.extra??"";
  page(link(key),k.title,seo.description??notes[key],studio(k.title,intro,more+extra,k.title),key);
 }
+// New page: handbag size visualizer. The first screen is the tool; the copy comes from the seo-content payload.
+const handbag=handbagSizeVisualizer;
+const handbagBody=anchors({height:165});
+const handbagTorso=Math.round(handbagBody.hip-handbagBody.shoulder);
+const handbagField=(bag,field,label,value)=>'<label>'+label+' <input type="number" inputmode="decimal" id="bag-'+bag+'-'+field+'" data-bag="'+bag+'" data-field="'+field+'" min="0" step="0.5" value="'+value+'"></label>';
+const handbagBagFields=(bag,label,values)=>'<h3>'+label+'</h3><div class="fields">'
+ +handbagField(bag,"width","Width",values.width)+handbagField(bag,"height","Height",values.height)
+ +handbagField(bag,"depth","Depth",values.depth)+handbagField(bag,"drop","Strap drop",values.drop)+'</div>';
+const handbagTool='<section class="studio" id="handbag-tool" aria-label="Handbag size visualizer">'
+ +'<section class="editor" aria-label="Bag measurements"><div class="panel-head"><h2>Bag measurements</h2></div><div class="body-panel" id="bag-editor-body">'
+ +'<div class="fields"><label>Units <select id="bag-unit" data-unit><option value="cm" selected>Centimetres</option><option value="in">Inches</option></select></label>'
+ +'<label>Body height <input type="number" inputmode="decimal" id="body-height" data-body="height" min="120" max="220" step="1" value="165"></label>'
+ +'<label>Shoulder-to-hip torso <input type="number" inputmode="decimal" id="body-torso" data-body="torso" min="24" max="70" step="1" value="'+handbagTorso+'"></label></div>'
+ +handbagBagFields("a","Bag A",{width:20,height:11,depth:7,drop:49})
+ +handbagBagFields("b","Bag B",{width:26,height:15,depth:8,drop:53})
+ +'<p class="muted">Measure the bag body without handles. Strap drop runs straight down from the inside peak of the strap to the top edge of the bag.</p>'
+ +'</div></section>'
+ +'<section class="preview" aria-label="Preview"><div class="visual-head"><h2 id="bag-preview-title" tabindex="-1">On the body</h2></div>'
+ +'<div id="bag-visuals" class="visuals" style="--count:2"></div>'
+ +'<div class="summary" id="bag-summary" aria-live="polite"><p>Enter bag measurements to draw both bags on the same body reference.</p></div>'
+ +'<noscript><p class="muted">Enable JavaScript to draw the bags on the body reference.</p></noscript>'
+ +'</section></section>';
+const handbagHero='<div class="hero"><div><h1>'+escapeHtml(handbag.h1)+'</h1><p>'+escapeHtml(handbag.intro)+'</p></div><p class="hero-aside">Enter a bag, set your height, and see the proportion before you buy.</p></div>';
+const handbagTable=({caption,columns,rows})=>'<table class="comparison-table"><caption>'+escapeHtml(caption)+'</caption><thead><tr>'
+ +columns.map(column=>'<th scope="col">'+escapeHtml(column)+'</th>').join("")+'</tr></thead><tbody>'
+ +rows.map(cells=>'<tr>'+cells.map((cell,index)=>index===0?'<th scope="row">'+escapeHtml(cell)+'</th>':'<td>'+escapeHtml(cell)+'</td>').join("")+'</tr>').join("")
+ +'</tbody></table>';
+const handbagSection=({id,title,paragraphs,table})=>'<section class="guides" id="'+escapeHtml(id)+'"><h2>'+escapeHtml(title)+'</h2>'
+ +(paragraphs??[]).map(text=>'<p>'+escapeHtml(text)+'</p>').join("")
+ +(table?handbagTable(table):"")+'</section>';
+const handbagSteps='<section class="guides" id="how-to-use"><h2>'+escapeHtml(handbag.toolLead)+'</h2><ol>'
+ +handbag.toolSteps.map(step=>'<li>'+escapeHtml(step)+'</li>').join("")+'</ol></section>';
+const handbagLink=({href,label,note})=>'<li><a href="'+escapeHtml(href)+'">'+escapeHtml(label)+'</a>: '+escapeHtml(note)+'</li>';
+const handbagLinks='<section class="guides" id="related-tools"><h2>Related tools and guides</h2><ul>'
+ +handbagLink(handbag.links.hub)+handbag.links.siblings.map(handbagLink).join("")+handbag.links.guides.map(handbagLink).join("")+handbagLink(handbag.links.related)
+ +'</ul></section>';
+const handbagFaq='<section class="guides" id="faq"><h2>Handbag size visualizer questions</h2>'
+ +handbag.faq.map(({question,answer})=>'<details><summary>'+escapeHtml(question)+'</summary><p>'+escapeHtml(answer)+'</p></details>').join("")+'</section>';
+const handbagSchema='<script type="application/ld+json">'+JSON.stringify({"@context":"https://schema.org","@type":"WebApplication",name:handbag.h1,url:origin+handbag.route,description:handbag.description,applicationCategory:"LifestyleApplication",operatingSystem:"Any",offers:{"@type":"Offer",price:0,priceCurrency:"USD"}})+'</script>'
+ +'<script type="application/ld+json">'+JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:handbag.faq.map(({question,answer})=>({"@type":"Question",name:question,acceptedAnswer:{"@type":"Answer",text:answer}}))})+'</script>';
+const handbagContent=handbagHero
+ +'<nav class="category" aria-label="Preview categories">'+categories+'<a href="'+handbag.route+'" aria-current="page">Handbag size visualizer</a></nav>'
+ +handbagTool+handbagSteps+handbag.sections.map(handbagSection).join("")+handbagLinks+handbagFaq+handbagSchema
+ +'<script type="module" src="/bag-visualizer.mjs"></script>';
+page(handbag.route,handbag.title,handbag.description,handbagContent,"");
 const read=(title,content)=>'<article class="reading"><h1>'+title+'</h1>'+content+'</article>';
 page('/pricing/', 'Pricing', 'Compare Free, Plus and Pro for size comparisons and AI photo try-on for bags, clothing and jewelry.', pricingPage);
 page('/account/','Your account','Sign in to view your subscription and remaining uses.',read('Your account',`<section class="account-panel" aria-label="Account details">
@@ -136,6 +192,8 @@ writeFileSync('dist/ai-try-on/index.html',tryOnLanding);
 for(const name of ['try-on.css','try-on.mjs','LICENSE-PoseWear.txt',...readdirSync('ai-try-on/gallery').filter(name=>name.endsWith('.jpg')).map(name=>'gallery/'+name)]){
  copyFileSync('ai-try-on/'+name,'dist/ai-try-on/'+name);
 }
+mkdirSync("dist",{recursive:true});
+copyFileSync("bag-visualizer.mjs","dist/bag-visualizer.mjs");
 indexedPages.set("/ai-try-on/",{
  title:"AI Virtual Try-On",
  description:"Preview clothing, bags and jewelry on your photo or browse before-and-after examples.",
@@ -143,10 +201,11 @@ indexedPages.set("/ai-try-on/",{
 const discovery=lookupDiscovery(origin,site,indexedPages);
 writeFileSync("dist/llms.txt",discovery.map);
 writeFileSync("dist/llms-full.txt",discovery.full);
+const lastModified=new Map([["/handbag-size-visualizer/","2026-12-05"]]);
 writeFileSync("dist/sitemap.xml",[
  '<?xml version="1.0" encoding="UTF-8"?>',
  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
- ...Array.from(indexedPages.keys(),route=>"  <url><loc>"+escapeHtml(origin+route)+"</loc></url>"),
+ ...Array.from(indexedPages.keys(),route=>"  <url><loc>"+escapeHtml(origin+route)+"</loc>"+(lastModified.get(route)?"<lastmod>"+lastModified.get(route)+"</lastmod>":"")+"</url>"),
  "</urlset>",
  "",
 ].join("\n"));
