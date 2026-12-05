@@ -10,6 +10,7 @@ import { acceptableUseContent, supportLink, termsContent } from "./policies.mjs"
 const origin=new URL(process.argv[2]||"https://sizechart2.com").origin;
 const site="Size on Me";
 const paths={bags:"/bag-size-visualizer/",jewelry:"/jewelry-size-visualizer/",clothing:"/clothing-length-visualizer/"};
+const lastModified={"/clothing-length-visualizer/":"2026-12-05"};
 const guideData=[
  ["strap-drop","How to measure strap drop","Hang the bag from its strap. Measure straight down from the inside peak of the strap to the top edge of the bag. For an adjustable strap, measure both ends of the range. For crossbody placement, measure the vertical drop from your shoulder to the top of a reference bag while wearing it the same way.","bag"],
  ["necklace-length","How to measure a necklace","Unfasten the chain, lay it flat, and measure the wearable length from clasp to closing ring. If the chain has an extender, record the length you actually use. Measure pendants separately from the point where they hang to their bottom edge.","necklace"],
@@ -57,7 +58,7 @@ function page(route,title,desc,content,tool="",index=true){
 }
 const hero=(title,subtitle)=>'<div class="hero"><div><h1>'+title+'</h1><p>'+subtitle+'</p></div><p class="hero-aside">Compare product dimensions on the same body reference.</p></div>';
 const studio=(title,subtitle,more,previewTitle=kinds.bag.title)=>hero(title,subtitle)+'<nav class="category" aria-label="Preview categories">'+categories+'</nav><div id="tool">'+workspace(previewTitle)+'</div>'+more;
-page("/","Size charts and on-body previews","See how a bag, necklace or garment measures up on you. Enter product dimensions or paste a listing and compare at the same scale.",studio('See how it <i>sizes up</i> on you.','Compare bags, jewelry and clothing on a body reference you can adjust to your measurements.', '<p class="sizing-lookup-link"><a href="/size-charts/">Convert clothing, shoe and ring sizes</a></p>'+guides()),"bag");
+page("/","Size charts and on-body previews","See how a bag, necklace or garment measures up on you. Enter product dimensions or paste a listing and compare at the same scale.",studio('See how it <i>sizes up</i> on you.','Compare bags, jewelry and clothing on a body reference you can adjust to your measurements.', '<p class="sizing-lookup-link"><a href="/size-charts/">Convert clothing, shoe and ring sizes</a></p><p class="sizing-lookup-link"><a href="/clothing-length-visualizer/">Clothing length visualizer and garment sizer</a></p>'+guides()),"bag");
 const strapGuidePath="/guides/strap-drop/";
 const crossbodyExampleId="crossbody-example";
 const crossbodyExampleRows=kinds.bag.demo.slice(0,2).map(({width,height,depth,drop},index)=>
@@ -80,7 +81,9 @@ for(const [key,k] of Object.entries(kinds)){
  const more='<section class="guides"><h2>Where to measure</h2><p class="muted">'+notes[key]+'</p>'+guideLink+(key==="bag"?'<p>Read the <a href="'+strapGuidePath+'">strap drop measuring guide</a>, including what to measure if the seller lists total strap length.</p>':"")+(key==="ring"?'<div class="reading" style="min-height:0;padding:12px 0"><table class="comparison-table"><caption>US ring size chart by inside diameter</caption><thead><tr><th scope="col">US size</th><th scope="col">Inside diameter (mm)</th></tr></thead><tbody>'+ringSizes.map(([size,mm])=>'<tr><td>'+size+'</td><td>'+mm+'</td></tr>').join("")+'</tbody></table><p>If you measure about 17.3 mm across the inside of a ring that fits, the chart points to about a US size 7. Match the inside edge with the <a href="/ring-size-guide/print/">printable ring size template</a> at 100% scale.</p></div>':"")+'</section>';
  const intro=seo.intro??"Enter dimensions or paste product specs to compare items at the same scale.";
  const extra=key==="bag"?crossbodyExample:seo.extra??"";
- page(link(key),k.title,seo.description??notes[key],studio(k.title,intro,more+extra,k.title),key);
+ const pageTitle=key==="clothing"?"Clothing Length Visualizer and Garment Sizer":k.title;
+ const pageHeading=key==="clothing"?"Clothing length visualizer and garment sizer":k.title;
+ page(link(key),pageTitle,seo.description??notes[key],studio(pageHeading,intro,more+extra,k.title),key);
 }
 const read=(title,content)=>'<article class="reading"><h1>'+title+'</h1>'+content+'</article>';
 page('/pricing/', 'Pricing', 'Compare Free, Plus and Pro for size comparisons and AI photo try-on for bags, clothing and jewelry.', pricingPage);
@@ -146,7 +149,7 @@ writeFileSync("dist/llms-full.txt",discovery.full);
 writeFileSync("dist/sitemap.xml",[
  '<?xml version="1.0" encoding="UTF-8"?>',
  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
- ...Array.from(indexedPages.keys(),route=>"  <url><loc>"+escapeHtml(origin+route)+"</loc></url>"),
+ ...Array.from(indexedPages.keys(),route=>"  <url><loc>"+escapeHtml(origin+route)+"</loc>"+(lastModified[route]?"<lastmod>"+lastModified[route]+"</lastmod>":"")+"</url>"),
  "</urlset>",
  "",
 ].join("\n"));
