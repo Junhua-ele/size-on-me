@@ -13,6 +13,10 @@ import {
   type LookupAnswer,
 } from "./engine";
 
+/** A funnel event's payload: flat keys, scalar values, nothing nested. */
+export type EventParams = Record<string, string | number>;
+export type Track = (event: string, params?: EventParams) => void;
+
 /** Categories whose chart is read from a circumference, so a flat width works. */
 const FLAT_MEASURES = new Set(["bust", "waist", "hip"]);
 // Categories whose answer comes from a measurement the visitor takes, never
@@ -49,7 +53,24 @@ const MEASURE_FIELD: Record<string, { key: keyof Fields; label: keyof UiStrings 
   finger: { key: "finger", label: "toolFinger" },
 };
 
-export function SizeLookupTool({ t }: { t: UiStrings }) {
+/** Parameter values are lowercase snake_case so they group in reporting. */
+const slug = (value: string) =>
+  String(value ?? "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "_")
+    .replace(/^_+|_+$/g, "");
+
+/** The starting point as the funnel reads it, not as the form labels it. */
+const START_PARAM: Record<string, string> = {
+  "A size I wear": "worn_size",
+  "My measurements": "measurements",
+  [FLAT_START]: "flat_garment",
+};
+
+const noopTrack: Track = () => {};
+
+export function SizeLookupTool({ t, track }: { t: UiStrings; track?: Track }) {
+  const emit = track ?? noopTrack;
   const [fields, setFields] = useState<Fields>(SAMPLE);
   const [answer, setAnswer] = useState<LookupAnswer | null>(() =>
     lookupSize(SAMPLE, { cm: "cm", in: "in" }) as LookupAnswer,
@@ -136,6 +157,28 @@ export function SizeLookupTool({ t }: { t: UiStrings }) {
     }, 0);
   }
 
+  // The two funnel steps a page view cannot show: the tool being used, then the
+  // size it returned. Only the shape of the answer travels — category, start
+  // point, destination and the resulting label — never a typed measurement.
+  function reportLookup(given: Fields, result: LookupAnswer) {
+    const used = findCategory(given.category);
+    const usedTool = {
+      tool: "size_lookup",
+      category: used ? slug(used.id) : "unknown",
+      start_point: START_PARAM[given.start] ?? "unknown",
+      units: given.units === "in" ? "in" : "cm",
+      destination: result.brand ? "brand" : "country",
+      destination_value: slug(result.brand ? result.brand.name : given.shopping),
+    };
+    emit("tool_used", usedTool);
+    emit("tool_result", {
+      ...usedTool,
+      result_size: slug(result.size),
+      result_market: result.market.toLowerCase(),
+      result_label: result.sizeLabel ? slug(result.sizeLabel) : "none",
+    });
+  }
+
   function finishLookup(given: Fields) {
     const result = lookupSize(given, { cm: "cm", in: "in" });
     setWorking(false);
@@ -143,6 +186,7 @@ export function SizeLookupTool({ t }: { t: UiStrings }) {
       setAnswer(result);
       setError(null);
       setState("success");
+      reportLookup(given, result);
       if (window.matchMedia("(max-width: 520px)").matches) {
         window.requestAnimationFrame(() => {
           outputRef.current?.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
