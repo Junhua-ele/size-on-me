@@ -59,16 +59,35 @@ const hero=(title,subtitle)=>'<div class="hero"><div><h1>'+title+'</h1><p>'+subt
 const studio=(title,subtitle,more,previewTitle=kinds.bag.title)=>hero(title,subtitle)+'<nav class="category" aria-label="Preview categories">'+categories+'</nav><div id="tool">'+workspace(previewTitle)+'</div>'+more;
 // The home page reads its section order from size-lookup/home.json, so the order can change without touching this file.
 const homeContent=JSON.parse(readFileSync(new URL("./size-lookup/home.json",import.meta.url),"utf8"));
-const homeIsTool=section=>section.id==="tool"||/^tool\b/i.test(section.title??"");
-const homeToolBlock=studio('See how it <i>sizes up</i> on you.','Compare bags, jewelry and clothing on a body reference you can adjust to your measurements.','<p class="sizing-lookup-link"><a href="/size-charts/">Convert clothing, shoe and ring sizes</a></p>',kinds.bag.title);
+// Home is the question router described by the payload's "home" block; the size-chart sections stay untouched for /size-charts/.
+const homePage=homeContent.home??{
+ title:"Size charts and on-body previews",
+ description:"See how a bag, necklace or garment measures up on you. Enter product dimensions or paste a listing and compare at the same scale.",
+ h1:"See how it sizes up on you",
+ heroText:"Compare bags, jewelry and clothing on a body reference you can adjust to your measurements.",
+ sections:homeContent.sections,
+};
+const homeIsTool=section=>section.id==="tool"||section.id==="tool-first"||/^tool\b/i.test(section.title??"");
+const homeTargets={bag:"/handbag-size-visualizer/",necklace:link("necklace"),clothing:link("clothing"),jewelry:paths.jewelry,charts:"/size-charts/"};
+const homeHref=href=>homeTargets[href]??href;
+const homeItem=({title,body,href})=>'<li>'+(href?'<a href="'+escapeHtml(homeHref(href))+'"><strong>'+escapeHtml(title)+'</strong></a>':'<strong>'+escapeHtml(title)+'</strong>')+(body?': '+escapeHtml(body):"")+'</li>';
+const homeList=items=>items?.length?'<ul>'+items.map(homeItem).join("")+'</ul>':"";
+const homeLinkList=links=>links?.length?'<ul class="tool-links">'+links.map(({href,label})=>'<li><a href="'+escapeHtml(homeHref(href))+'">'+escapeHtml(label)+'</a></li>').join("")+'</ul>':"";
 const homeNotesBlock=section=>'<section class="guides" id="'+escapeHtml(section.id)+'"><h2>'+escapeHtml(section.title)+'</h2>'
  +(section.body?'<p>'+escapeHtml(section.body)+'</p>':'')
- +(section.items?.length?'<ul>'+section.items.map(({title,body})=>'<li><strong>'+escapeHtml(title)+'</strong>: '+escapeHtml(body)+'</li>').join("")+'</ul>':'')
+ +homeList(section.items)+homeLinkList(section.links)
  +(section.table?'<p><a href="/size-charts/#'+escapeHtml(section.id)+'">See the full table on the size chart page</a></p>':'')
  +'</section>';
-const homeBlocks=homeContent.sections.map(section=>homeIsTool(section)?homeToolBlock:homeNotesBlock(section));
-if(!homeContent.sections.some(homeIsTool))homeBlocks.unshift(homeToolBlock);
-page("/","Size charts and on-body previews","See how a bag, necklace or garment measures up on you. Enter product dimensions or paste a listing and compare at the same scale.",homeBlocks.join("")+guides(),"bag");
+const homeToolBlock=section=>hero(escapeHtml(homePage.h1),escapeHtml(homePage.heroText))
+ +'<nav class="category" aria-label="Preview categories">'+categories+'</nav>'
+ +'<section class="guides" id="'+escapeHtml(section.id)+'"><h2>'+escapeHtml(section.title)+'</h2>'
+ +(section.body?'<p>'+escapeHtml(section.body)+'</p>':'')+'</section>'
+ +'<div id="tool">'+workspace(kinds.bag.title)+'</div>'
+ +homeList(section.items)
+ +'<p class="sizing-lookup-link"><a href="/size-charts/">Look up an international clothing size</a></p>';
+const homeBlocks=homePage.sections.map(section=>homeIsTool(section)?homeToolBlock(section):homeNotesBlock(section));
+if(!homePage.sections.some(homeIsTool))homeBlocks.unshift(homeToolBlock({id:"tool-first",title:"Tool first: paste specs or enter dimensions"}));
+page("/",homePage.title,homePage.description,homeBlocks.join("")+guides(),"bag");
 const strapGuidePath="/guides/strap-drop/";
 const crossbodyExampleId="crossbody-example";
 const crossbodyExampleRows=kinds.bag.demo.slice(0,2).map(({width,height,depth,drop},index)=>
