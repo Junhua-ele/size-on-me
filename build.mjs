@@ -74,13 +74,167 @@ const crossbodyExample=`<section class="guides" id="${crossbodyExampleId}">
   </table>
   <p>Both the bag dimensions and strap drop change in this example. The tool infers total strap length from the entered drop, and your own measurements can change where the bag sits. See <a href="/methodology/">how the estimate works</a>.</p>
  </section>`;
+const necklaceLengthVisualizer=`
+<section class="guides" id="necklace-length-visualizer">
+  <h2>Necklace length visualizer: where 14 to 30 inches land</h2>
+  <p>Pick a chain length below. The chain on the figure moves to the point that length reaches, measured straight down from the neck-base line, and every inch figure carries its centimetre equivalent.</p>
+  <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start">
+    <fieldset style="border:1px solid currentColor;border-radius:8px;padding:10px 16px">
+      <legend>Chain length</legend>
+      <label style="display:block;margin:3px 0"><input type="radio" name="necklace-length" value="14" style="width:auto;min-height:0"> 14 in · 35.6 cm</label>
+      <label style="display:block;margin:3px 0"><input type="radio" name="necklace-length" value="16" style="width:auto;min-height:0"> 16 in · 40.6 cm</label>
+      <label style="display:block;margin:3px 0"><input type="radio" name="necklace-length" value="18" checked style="width:auto;min-height:0"> 18 in · 45.7 cm</label>
+      <label style="display:block;margin:3px 0"><input type="radio" name="necklace-length" value="20" style="width:auto;min-height:0"> 20 in · 50.8 cm</label>
+      <label style="display:block;margin:3px 0"><input type="radio" name="necklace-length" value="24" style="width:auto;min-height:0"> 24 in · 61.0 cm</label>
+      <label style="display:block;margin:3px 0"><input type="radio" name="necklace-length" value="30" style="width:auto;min-height:0"> 30 in · 76.2 cm</label>
+      <p class="muted" style="max-width:230px">Read on the site’s 36 cm reference neck, as a plain chain with no pendant.</p>
+    </fieldset>
+    <figure style="margin:0">
+      <svg viewBox="0 0 200 264" width="200" height="264" style="max-width:100%;height:auto" role="img" aria-labelledby="necklace-figure-title">
+        <title id="necklace-figure-title">A necklace length drawn on a neck and chest figure, with the drop point marked</title>
+        <ellipse cx="100" cy="40" rx="26" ry="32" fill="none" stroke="currentColor" stroke-width="1.5"></ellipse>
+        <path d="M86 62 L86 86 C86 93 72 97 57 106 C41 116 34 134 34 164 L34 258 L166 258 L166 164 C166 134 159 116 143 106 C128 97 114 93 114 86 L114 62" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+        <line x1="34" y1="86" x2="166" y2="86" stroke="currentColor" stroke-width="0.75" stroke-dasharray="4 4" opacity="0.4"></line>
+        <text x="118" y="82" font-size="8" fill="currentColor">neck base</text>
+        <line id="necklace-guide" x1="100" y1="86" x2="100" y2="115" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.7"></line>
+        <path id="necklace-chain" d="M86 74 Q82 107 100 115 Q118 107 114 74" fill="none" stroke="currentColor" stroke-width="2"></path>
+        <circle id="necklace-drop" cx="100" cy="115" r="3" fill="currentColor"></circle>
+        <text id="necklace-drop-label" x="106" y="111" font-size="9" fill="currentColor">9 cm</text>
+      </svg>
+      <figcaption id="necklace-caption" aria-live="polite" style="max-width:270px">18 in (45.7 cm) is a princess length: the chain falls just below the collarbone, at the top of the chest, about 9 cm below the neck base.</figcaption>
+    </figure>
+  </div>
+  <table class="comparison-table">
+    <caption>Necklace length chart: inches, centimetres, name and where the chain lands</caption>
+    <thead><tr><th scope="col">Length</th><th scope="col">Centimetres</th><th scope="col">Name</th><th scope="col">Where it lands</th><th scope="col">Drop on the figure</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">14 in</th><td>35.6 cm</td><td>Choker</td><td>At the base of the throat, above the collarbone</td><td>3 cm</td></tr>
+      <tr><th scope="row">16 in</th><td>40.6 cm</td><td>Choker / collar</td><td>On the collarbone</td><td>6 cm</td></tr>
+      <tr><th scope="row">18 in</th><td>45.7 cm</td><td>Princess (collarbone chain)</td><td>Just below the collarbone, top of the chest</td><td>9 cm</td></tr>
+      <tr><th scope="row">20 in</th><td>50.8 cm</td><td>Matinee</td><td>A hand’s width below the collarbone, upper chest</td><td>12 cm</td></tr>
+      <tr><th scope="row">24 in</th><td>61.0 cm</td><td>Matinee</td><td>Mid-chest, at about the second or third button</td><td>18 cm</td></tr>
+      <tr><th scope="row">30 in</th><td>76.2 cm</td><td>Opera</td><td>Lower chest, above the bust line</td><td>27 cm</td></tr>
+      <tr><th scope="row">36 in</th><td>91.4 cm</td><td>Rope</td><td>Below the bust, usually worn doubled or knotted</td><td>about 36 cm</td></tr>
+    </tbody>
+  </table>
+  <p class="muted">Drop is measured straight down from the dashed neck-base line. A larger neck circumference uses up more of the chain, so the same length hangs a little higher; a smaller neck lets it drop a little lower.</p>
+</section>
+<section class="guides" id="necklace-length-segments">
+  <h2>Choker, princess, matinee, opera, rope</h2>
+  <p>Those names are the trade’s shorthand for where a chain lands, and the ranges overlap at the edges. Shops use them loosely, so read the inch or centimetre figure on the listing rather than the name alone.</p>
+  <dl>
+    <div><dt>Choker — 14 to 16 in (35.6 to 40.6 cm)</dt><dd>Worn closest to the throat. A 14-inch chain sits above the collarbone and a 16-inch one rests on it. It is the length that reads as a collar, and the one that disappears under a crew neck.</dd></div>
+    <div><dt>Princess — 18 in (45.7 cm)</dt><dd>The everyday length: just under the collarbone, at the top of the chest. It is where most single pendants are photographed, and it is also called a collarbone chain.</dd></div>
+    <div><dt>Matinee — 20 to 24 in (50.8 to 61 cm)</dt><dd>On the chest, a hand’s width to a palm’s width below the collarbone. It sits over a jumper or a high neckline rather than under it, and a heavier pendant balances better here than on a princess chain.</dd></div>
+    <div><dt>Opera — 28 to 36 in (71 to 91 cm)</dt><dd>Lower chest to below the bust. Often worn long and doubled once, which brings the chain back up to a matinee landing point.</dd></div>
+    <div><dt>Rope — 36 in (91.4 cm) and longer</dt><dd>Hangs below the bust and is meant to be doubled, knotted or layered. The figures here stop at 30 inches; past that, each extra inch adds about 1.5 cm of drop.</dd></div>
+  </dl>
+</section>
+<section class="guides" id="necklace-height-neckline">
+  <h2>Same length, different body and neckline</h2>
+  <p>The inch figure is fixed; where it lands is not. Two things move it: the neck-to-bust distance on the person wearing the chain, and what is worn underneath.</p>
+  <h3>Height and torso length</h3>
+  <dl>
+    <div><dt>Shorter torso (roughly under 160 cm / 5 ft 3 in)</dt><dd>The same chain reaches lower in proportion. An 18-inch chain can already sit at the top of the chest and a 20-inch chain at mid-chest, so a length the chart calls matinee reads as princess here.</dd></div>
+    <div><dt>Around the chart’s reference (about 165 cm / 5 ft 5 in)</dt><dd>The drop figures were read on this reference with a 36 cm neck. Start from the chart and adjust by one step.</dd></div>
+    <div><dt>Longer torso (roughly over 172 cm / 5 ft 8 in)</dt><dd>The neck-to-bust distance is longer, so a chain stops higher relative to the body. A 20-inch chain that reaches mid-chest on the chart can still sit on the upper chest; go one step longer for the same landing point. Torso length varies far less than total height suggests, so one step is usually enough.</dd></div>
+  </dl>
+  <h3>Crew neck, V-neck and turtleneck</h3>
+  <table class="comparison-table">
+    <caption>The same four chain lengths over three necklines</caption>
+    <thead><tr><th scope="col">Neckline</th><th scope="col">16 in</th><th scope="col">18 in</th><th scope="col">20 in</th><th scope="col">24 in</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Crew neck</th><td>At the collar edge, and easily hidden by it</td><td>Shows just below the collar</td><td>On the chest, clear of the collar</td><td>Mid-chest, over the fabric</td></tr>
+      <tr><th scope="row">V-neck</th><td>At the collarbone, above the V</td><td>Top of the V, with a pendant in the opening</td><td>Inside the V, the usual pendant length</td><td>Near the point of a deep V</td></tr>
+      <tr><th scope="row">Turtleneck</th><td>On the knit, close to the throat</td><td>Just below the collar of the knit</td><td>Upper chest, in front of the knit</td><td>Mid-chest, in front of the knit</td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="guides" id="necklace-measure-drop">
+  <h2>How to measure the drop you want</h2>
+  <ol>
+    <li>Tie a piece of string or ribbon loosely around your neck, the way a chain would sit.</li>
+    <li>Slide the loop until the front hangs where you want the pendant, or the lowest point of the chain, to land: on the collarbone, at the top of the chest, or at mid-chest.</li>
+    <li>Mark the string where the two ends meet, take it off, and measure the loop from the mark to the end. That is the chain length to buy, in cm or inches.</li>
+    <li>Add the pendant separately. A 2 cm pendant on an 18-inch chain puts its bottom edge about 11 cm below the neck base rather than 9 cm; measure a pendant from the point where the chain passes through it to its lowest edge.</li>
+  </ol>
+  <p>To check a chain you already own, unfasten it, lay it flat and measure from the inside of the clasp to the closing ring. If it has an extender, record the length you actually wear rather than the full chain. <a href="/guides/necklace-length/">How to measure a necklace</a> covers the flat measurement in more detail.</p>
+</section>
+<section class="guides" id="necklace-faq">
+  <h2>Necklace length questions</h2>
+  <details><summary>What length is a choker?</summary><p>A choker is 14 to 16 inches, which is 35.6 to 40.6 cm. A 14-inch choker sits above the collarbone at the base of the throat, and a 16-inch one rests on the collarbone itself.</p></details>
+  <details><summary>Where does an 18-inch necklace fall?</summary><p>An 18-inch chain (45.7 cm) is a princess length: it hangs just below the collarbone, at the top of the chest, about 9 cm below the neck base on the site’s 36 cm reference neck. A pendant adds its own height below that point, so measure the pendant separately.</p></details>
+  <details><summary>How do I convert necklace length to cm?</summary><p>Multiply the inches by 2.54. An 18-inch chain is 18 × 2.54 = 45.7 cm, a 20-inch chain is 50.8 cm, a 24-inch chain is 61.0 cm and a 30-inch chain is 76.2 cm. Going the other way, divide the centimetres by 2.54: a 45 cm chain is about 17.7 inches.</p></details>
+  <details><summary>What length is a matinee necklace?</summary><p>Matinee covers 20 to 24 inches, or 50.8 to 61 cm: the upper chest at 20 inches and mid-chest at 24 inches. It is the range that sits over a jumper or a high neckline rather than under it.</p></details>
+  <details><summary>Does the same chain fall differently on a tall person?</summary><p>Yes. A longer neck-to-bust distance means the same chain stops higher up the body, so a 20-inch chain that reads as matinee on the chart can still sit on the upper chest on a tall frame. Adjust by one step rather than three.</p></details>
+  <details><summary>What necklace length works with a V-neck?</summary><p>An 18-inch chain meets the top of the V and puts a pendant in the opening; a 20-inch chain sits inside the V, which is the usual pendant length. On a deep V a 24-inch chain can land near the point.</p></details>
+  <details><summary>How do I measure the length I want without a tape measure?</summary><p>Use a piece of string and a ruler, or a length of cord you can straighten afterwards. Loop the string to the landing point you want, mark it, then measure the loop; the loop length is the chain length.</p></details>
+</section>
+<section class="guides" id="necklace-more-tools">
+  <h2>Keep comparing</h2>
+  <p><a href="/">Compare bags, necklaces and clothing on the same body reference</a>: the homepage tool puts two items side by side at one scale, with your own measurements in the body panel.</p>
+  <ul>
+    <li><a href="/jewelry-size-visualizer/">Jewelry size visualizer</a>: earrings, bracelets and rings on a fitted avatar.</li>
+    <li><a href="/bag-size-visualizer/">Bag size visualizer</a>: strap drop and bag body on the same figure.</li>
+    <li><a href="/clothing-length-visualizer/">Clothing length visualizer</a>: where a hem lands.</li>
+    <li><a href="/earring-size-visualizer/">Earring size visualizer</a>: drop length against the face.</li>
+    <li><a href="/bracelet-size-guide/">Bracelet size guide</a> and <a href="/ring-size-guide/">ring size guide</a>: circumference and inside diameter.</li>
+    <li><a href="/size-charts/#visual-references">Size chart visual references</a>: common necklace lengths in centimetres beside the bag and shoe references.</li>
+    <li><a href="/guides/necklace-length/">How to measure a necklace</a> · <a href="/guides/strap-drop/">How to measure strap drop</a> · <a href="/methodology/">How the estimates are made</a>.</li>
+  </ul>
+</section>
+<script>
+(function () {
+  var figure = document.getElementById('necklace-length-visualizer');
+  if (!figure) return;
+  var lengths = {
+    '14': [35.6, 3, 'choker', 'sits at the base of the throat, above the collarbone'],
+    '16': [40.6, 6, 'collar', 'rests on the collarbone'],
+    '18': [45.7, 9, 'princess', 'falls just below the collarbone, at the top of the chest'],
+    '20': [50.8, 12, 'matinee', 'lands a hand’s width below the collarbone, on the upper chest'],
+    '24': [61.0, 18, 'matinee', 'reaches mid-chest, at about the second or third button'],
+    '30': [76.2, 27, 'opera', 'hangs on the lower chest, above the bust line']
+  };
+  var chain = document.getElementById('necklace-chain');
+  var drop = document.getElementById('necklace-drop');
+  var guide = document.getElementById('necklace-guide');
+  var label = document.getElementById('necklace-drop-label');
+  var caption = document.getElementById('necklace-caption');
+  function render(inches) {
+    var entry = lengths[inches];
+    if (!entry) return;
+    var cm = entry[0];
+    var below = entry[1];
+    var name = entry[2];
+    var where = entry[3];
+    var yLow = Math.round(86 + below * 3.2);
+    var half = Math.round(9 + below * 1.05);
+    var control = Math.round(74 + (yLow - 74) * 0.8);
+    chain.setAttribute('d', 'M86 74 Q' + (100 - half) + ' ' + control + ' 100 ' + yLow + ' Q' + (100 + half) + ' ' + control + ' 114 74');
+    drop.setAttribute('cy', String(yLow));
+    guide.setAttribute('y2', String(yLow));
+    label.setAttribute('y', String(yLow - 4));
+    label.textContent = below + ' cm';
+    var article = /^[aeiou]/.test(name) ? 'an ' : 'a ';
+    caption.textContent = inches + ' in (' + cm.toFixed(1) + ' cm) is ' + article + name + ' length: the chain ' + where + ', about ' + below + ' cm below the neck base.';
+  }
+  var inputs = figure.querySelectorAll('input[name="necklace-length"]');
+  for (var i = 0; i < inputs.length; i += 1) {
+    inputs[i].addEventListener('change', function (event) {
+      if (event.target.checked) render(event.target.value);
+    });
+  }
+  var checked = figure.querySelector('input[name="necklace-length"]:checked');
+  if (checked) render(checked.value);
+})();
+</script>`;
 for(const [key,k] of Object.entries(kinds)){
  const seo=toolSeo[key]??{};
  const guideLink=seo.guide?`<p><a href="/guides/${seo.guide[0]}/">${seo.guide[1]}</a>.</p>`:"";
  const more='<section class="guides"><h2>Where to measure</h2><p class="muted">'+notes[key]+'</p>'+guideLink+(key==="bag"?'<p>Read the <a href="'+strapGuidePath+'">strap drop measuring guide</a>, including what to measure if the seller lists total strap length.</p>':"")+(key==="ring"?'<div class="reading" style="min-height:0;padding:12px 0"><table class="comparison-table"><caption>US ring size chart by inside diameter</caption><thead><tr><th scope="col">US size</th><th scope="col">Inside diameter (mm)</th></tr></thead><tbody>'+ringSizes.map(([size,mm])=>'<tr><td>'+size+'</td><td>'+mm+'</td></tr>').join("")+'</tbody></table><p>If you measure about 17.3 mm across the inside of a ring that fits, the chart points to about a US size 7. Match the inside edge with the <a href="/ring-size-guide/print/">printable ring size template</a> at 100% scale.</p></div>':"")+'</section>';
  const intro=seo.intro??"Enter dimensions or paste product specs to compare items at the same scale.";
  const extra=key==="bag"?crossbodyExample:seo.extra??"";
- page(link(key),k.title,seo.description??notes[key],studio(k.title,intro,more+extra,k.title),key);
+ page(link(key),k.title,seo.description??notes[key],studio(k.title,intro,more+extra+(key==="necklace"?necklaceLengthVisualizer:""),k.title),key);
 }
 const read=(title,content)=>'<article class="reading"><h1>'+title+'</h1>'+content+'</article>';
 page('/pricing/', 'Pricing', 'Compare Free, Plus and Pro for size comparisons and AI photo try-on for bags, clothing and jewelry.', pricingPage);
@@ -143,10 +297,15 @@ indexedPages.set("/ai-try-on/",{
 const discovery=lookupDiscovery(origin,site,indexedPages);
 writeFileSync("dist/llms.txt",discovery.map);
 writeFileSync("dist/llms-full.txt",discovery.full);
+// The date a route's content last changed for real, written into the sitemap.
+const contentChangedAt=new Map([["/necklace-length-visualizer/","2026-12-05"]]);
 writeFileSync("dist/sitemap.xml",[
  '<?xml version="1.0" encoding="UTF-8"?>',
  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
- ...Array.from(indexedPages.keys(),route=>"  <url><loc>"+escapeHtml(origin+route)+"</loc></url>"),
+ ...Array.from(indexedPages.keys(),route=>{
+  const changed=contentChangedAt.get(route);
+  return "  <url><loc>"+escapeHtml(origin+route)+"</loc>"+(changed?"<lastmod>"+changed+"</lastmod>":"")+"</url>";
+ }),
  "</urlset>",
  "",
 ].join("\n"));
