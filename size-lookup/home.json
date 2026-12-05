@@ -3,6 +3,89 @@
   "description": "Convert US, UK and EU clothing sizes or estimate a size from bust, waist and hip measurements. See the matched reference row and any brand sizing note.",
   "h1": "Size chart: find your size in US, UK and EU",
   "heroText": "Enter a category, a size you already wear, or your own bust, waist, hip or foot length, pick the country you are shopping in or a brand, and you get one size back, not a table to scan. It runs in your browser with no account and nothing to install.",
+  "home": {
+    "title": "Bag size comparison on body: handbag size visualizer, necklace length visualizer, clothing length visualizer",
+    "description": "Bag size comparison on body: paste specs or enter dimensions, pick bags, necklaces or garments, then open the handbag size visualizer, necklace length visualizer, clothing length visualizer or international clothing size lookup.",
+    "h1": "Bag size comparison on body",
+    "heroText": "Paste a listing's specs or type the dimensions, and the same body reference draws the bag, the chain or the hem at scale. Bags, necklaces and garments each hand over to their own tool: the handbag size visualizer, the necklace length visualizer and the clothing length visualizer.",
+    "sections": [
+      {
+        "id": "tool-first",
+        "title": "Tool first: paste specs or enter dimensions",
+        "body": "Start with the tool: paste a product listing or type width, height, depth and strap drop, and the diagram draws the item on a body reference you can set to your own height.",
+        "items": [
+          {
+            "title": "Paste specs",
+            "body": "One listed line per item, width × height × depth in cm or in."
+          },
+          {
+            "title": "Or enter dimensions",
+            "body": "Bag body without handles, plus the strap drop straight down from the inside peak."
+          }
+        ]
+      },
+      {
+        "id": "pick-your-question",
+        "title": "Pick your question: bags / necklaces / garments",
+        "body": "Three questions, three tools. Each link below opens the page that answers it, with the method and the worked example already on it.",
+        "items": [
+          {
+            "title": "Bags",
+            "href": "bag",
+            "body": "Will this bag read as oversized on me, and where will it hang?"
+          },
+          {
+            "title": "Necklaces",
+            "href": "necklace",
+            "body": "Where will a 16-, 18- or 20-inch chain sit on my neck?"
+          },
+          {
+            "title": "Garments",
+            "href": "clothing",
+            "body": "Where will this hem land on my height?"
+          }
+        ]
+      },
+      {
+        "id": "hands-over",
+        "title": "Each question hands over to its own tool page",
+        "body": "This page routes and does not teach. Each link opens its own tool page with the size bands, the measuring guide and the examples. When a listing gives only a label, the international clothing size lookup converts it to bust, waist and hip first.",
+        "items": [
+          {
+            "title": "Bags",
+            "href": "bag",
+            "body": "One measuring line: bag body without handles, and strap drop straight down from the inside peak. The handbag size visualizer carries the rest."
+          },
+          {
+            "title": "Necklaces",
+            "href": "necklace",
+            "body": "One measuring line: lay the chain flat and measure clasp to ring. The necklace length visualizer carries the rest."
+          },
+          {
+            "title": "Garments",
+            "href": "clothing",
+            "body": "One measuring line: start where the retailer says and measure to the hem. The clothing length visualizer carries the rest."
+          }
+        ]
+      },
+      {
+        "id": "one-line-per-item",
+        "title": "One measuring line per item, details stay on its own page",
+        "body": "Every item above keeps a single measuring line. The size bands, the conversion tables and the worked examples stay on the page that owns the question, so nothing here repeats them.",
+        "items": [
+          {
+            "title": "Labels instead of numbers",
+            "href": "charts",
+            "body": "The international clothing size lookup turns a US, UK or EU label into bust, waist and hip when the listing gives nothing to measure."
+          },
+          {
+            "title": "No account, nothing uploaded",
+            "body": "The comparison runs in your browser and the measurements stay on this device."
+          }
+        ]
+      }
+    ]
+  },
   "ctas": [
     {
       "label": "Find my size",
