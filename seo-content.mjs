@@ -87,12 +87,46 @@ export const strapDropDiagram = `<figure class="measurement-diagram">
   <figcaption>Measure straight down for strap drop. Follow the strap between its attachment points for total strap length.</figcaption>
 </figure>`;
 
-export const garmentMeasuringGuide = `<p>Use the starting point named in the retailer’s measurements. Lay the garment flat before measuring and let the tape follow the specified seam or line without stretching the fabric.</p>
-  <h2>Shoulder-to-hem measurement</h2>
-  <p>To measure a dress or top, start at the shoulder point specified by the retailer and measure straight down to the bottom edge. If the listing says high point shoulder (HPS), start where the shoulder meets the neckline.</p>
-  <h2>Waist-to-hem measurement</h2>
-  <p>For a skirt measured from the waist, start at the top of the waistband and measure to the bottom edge. Note whether the retailer uses the front, back or side for an uneven hem.</p>
-  <h2>Inseam vs. outseam</h2>
-  <p>Measure the inseam from the crotch seam down the inside leg to the hem. Measure the outseam from the top of the waistband down the outside leg to the hem. Select the same starting point in the visualizer.</p>
-  <p><a href="/clothing-length-visualizer/#dress-length-by-height">See where the same dress length falls at two heights</a>.</p>`;
+export const garmentMeasuringGuide = `<p>Garment length is the distance from the point where a retailer starts measuring down to the hem. The number only helps when you know that starting point, because a 110 cm dress measured from the shoulder and a 110 cm skirt measured from the waist sit in completely different places. This guide shows how to measure garment length at each starting point, how the same clothes length lands on different heights, and how to convert centimetres to inches.</p>
+  <h2>How to measure garment length: shoulder-to-hem vs. waist-to-hem</h2>
+  <p>Lay the garment flat and let the tape follow the seam or line the retailer names without stretching the fabric. For shoulder-to-hem, start at the shoulder point and measure straight down to the bottom edge; if the listing says high point shoulder (HPS), start where the shoulder meets the neckline. For waist-to-hem, start at the top of the waistband and measure to the hem. Note whether the retailer measures the front, back or side of an uneven hem, and never mix a shoulder-to-hem number with a waist-to-hem chart.</p>
+  <h2>Where the same garment length lands on different heights</h2>
+  <p>Length is absolute, but the body under it is not: a 110 cm (43.3 in) shoulder-to-hem dress reaches about 30 cm below the knee on a 160 cm figure and about 23 cm below the knee on a 175 cm figure. Heels, torso length and where you like a hem to sit all move that reference line, so treat the landing point as an estimate and preview your own height rather than comparing two numbers on their own.</p>
+  <h2>Clothes length in centimetres and inches</h2>
+  <p>One inch is 2.54 cm, so a 110 cm garment length is about 43.3 in and a 45 in length is about 114.3 cm. Retailers switch between the two systems, and a listing that rounds to the nearest inch can be off by more than a centimetre. Convert before you compare: 100 cm is 39.4 in, 120 cm is 47.2 in and 130 cm is 51.2 in. Enter the number in the unit the retailer used and let the visualizer convert it.</p>
+  <h2>Inseam and outseam: inner length and outer length</h2>
+  <p>For trousers the inseam is the inner length from the crotch seam down the inside leg to the hem, and the outseam is the outer length from the top of the waistband down the outside leg to the hem. A 30 in inseam and a 30 in outseam are not the same garment. Select the same starting point in the visualizer that the retailer used in the listing.</p>
+  <h2>How to read garment length on a size chart</h2>
+  <p>When a size chart lists clothes length, check which measurement it describes before comparing sizes: a top is usually shoulder-to-hem, a skirt waist-to-hem, a pair of trousers inseam or outseam. If the chart gives no starting point, ask the seller rather than guessing, because a 4 cm difference between two sizes is easy to lose to a different reference point.</p>
+  <h2>Questions about garment length</h2>
+  <details><summary>What does garment length mean?</summary><p>It is the measured distance from the retailer’s starting point to the hem. Shoulder-to-hem for a dress or top, waist-to-hem for a skirt, inseam or outseam for trousers. The number means little without the starting point.</p></details>
+  <details><summary>Is clothes length measured from the shoulder or the waist?</summary><p>Both are used. Dresses, coats and tops are usually measured from the shoulder, skirts from the waistband, and trousers from the crotch seam (inseam) or the waistband (outseam). Read the label on the size chart first.</p></details>
+  <details><summary>How do I convert a garment length between cm and inches?</summary><p>Multiply inches by 2.54 to get centimetres, or divide centimetres by 2.54 to get inches. A 43 in length is 109.2 cm and a 110 cm length is 43.3 in.</p></details>
+  <p><a href="/clothing-length-visualizer/#dress-length-by-height">See where the same dress length falls at 160 cm and 175 cm</a>, or go back to the <a href="/">body reference on the home page</a>.</p>`;
+
+export const necklaceMeasuringGuide = `<p>Necklace length is the wearable length of the chain, measured along the chain itself rather than across the circle it makes when worn. That single number decides where the chain sits: at the collarbone, across the chest or below it. This guide shows how to measure a necklace you already own, how to read the length a listing gives, and where 16, 18 and 20 inch chains land on the body.</p>
+  <h2>How to measure a necklace in three ways</h2>
+  <ol>
+    <li><strong>Tape measure along the chain.</strong> Fasten the chain, lay it flat on a table and run a soft tape measure from the clasp to the opposite end, following the chain rather than pulling it straight. This is the same number the retailer lists as the necklace length.</li>
+    <li><strong>String or paper plus a ruler.</strong> If you have no tape measure, lay a piece of string or a strip of paper along the chain, mark both ends, then measure the marked string against a ruler. The result is the necklace length in cm or inches, whichever your ruler shows.</li>
+    <li><strong>Clasp and extender.</strong> Count the clasp itself, because it is part of the chain the neck carries. Count the extender only up to the ring you actually fasten: a 16 inch chain with a 2 inch extender is a 16 inch necklace when closed at the first ring and an 18 inch necklace at the last one. Record the length you wear, not the maximum the extender allows.</li>
+  </ol>
+  <h2>Where 16, 18 and 20 inch necklaces fall</h2>
+  <table class="comparison-table">
+    <caption>Necklace length and where the chain sits</caption>
+    <thead><tr><th scope="col">Length</th><th scope="col">Centimetres</th><th scope="col">Where it sits</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">16 in</th><td>40.6 cm</td><td>At the collarbone, close to the base of the neck</td></tr>
+      <tr><th scope="row">18 in</th><td>45.7 cm</td><td>Across the chest, the classic pendant position</td></tr>
+      <tr><th scope="row">20 in</th><td>50.8 cm</td><td>Below the chest, on the upper ribcage</td></tr>
+    </tbody>
+  </table>
+  <p>A 16 inch chain sits at the collarbone. An 18 inch chain drops to the chest and is the length most pendants are designed for. A 20 inch chain falls below the chest. Neck circumference, posture and whether the chain carries a pendant all move the lowest point by a centimetre or two, so use these as the starting positions, not exact marks.</p>
+  <h2>Reading necklace length on a listing</h2>
+  <p>Listings usually give the chain length alone and the pendant height separately. Add the two only when you want the bottom of the pendant, and keep the chain length on its own when you compare two necklaces. A 16 inch chain and a 40.6 cm chain are the same necklace; convert before you compare numbers in different units.</p>
+  <h2>Questions about necklace length</h2>
+  <details><summary>Is a necklace measured with the clasp open or closed?</summary><p>Measure the chain end to end with the clasp included, either open and laid straight or fastened and laid flat. Both give the wearable length. Do not measure the circle the chain makes when worn, because that is shorter than the chain.</p></details>
+  <details><summary>Does an extender count towards necklace length?</summary><p>Only the part you actually use. If you fasten the clasp at the first ring of a 2 inch extender, the necklace is the base length; at the last ring it is the base length plus 2 inches.</p></details>
+  <details><summary>Where does an 18 inch necklace sit?</summary><p>On most adults an 18 inch chain sits across the chest, just below the collarbone, which is why it is the usual pendant length. A 16 inch chain sits at the collarbone and a 20 inch chain sits below the chest.</p></details>
+  <p><a href="/necklace-length-visualizer/#necklace-length-chart">Compare 16, 18 and 20 inch chains on a neck reference</a>, or see the <a href="/">full body and jewelry reference on the home page</a>.</p>`;
 

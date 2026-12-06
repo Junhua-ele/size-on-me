@@ -4,7 +4,7 @@ import { escapeHtml,lookupAbout,lookupDiscovery,lookupFeedback,lookupMetadata,lo
 import { kinds,ringSizes } from "./dist/model.mjs";
 import { tryOnTypes } from "./dist/try-on-context.mjs";
 import { pricingPage } from "./pricing.mjs";
-import { garmentMeasuringGuide, necklaceLengths, strapDropDiagram, toolSeo } from "./seo-content.mjs";
+import { garmentMeasuringGuide, necklaceLengths, necklaceMeasuringGuide, strapDropDiagram, toolSeo } from "./seo-content.mjs";
 import { acceptableUseContent, supportLink, termsContent } from "./policies.mjs";
 
 const origin=new URL(process.argv[2]||"https://sizechart2.com").origin;
@@ -12,8 +12,8 @@ const site="Size on Me";
 const paths={bags:"/bag-size-visualizer/",jewelry:"/jewelry-size-visualizer/",clothing:"/clothing-length-visualizer/"};
 const guideData=[
  ["strap-drop","How to measure strap drop","Hang the bag from its strap. Measure straight down from the inside peak of the strap to the top edge of the bag. For an adjustable strap, measure both ends of the range. For crossbody placement, measure the vertical drop from your shoulder to the top of a reference bag while wearing it the same way.","bag"],
- ["necklace-length","How to measure a necklace","Unfasten the chain, lay it flat, and measure the wearable length from clasp to closing ring. If the chain has an extender, record the length you actually use. Measure pendants separately from the point where they hang to their bottom edge.","necklace"],
- ["garment-length","How to measure garment length","For shoulder-to-hem length, lay the garment flat and measure from the shoulder point stated by the retailer. For a skirt, use the top of the waistband when the listing specifies waist-to-hem. Measure a pants inseam from the crotch seam to the hem, and an outseam from the waistband to the hem.","clothing"]
+ ["necklace-length","Necklace length: how to measure a necklace","Unfasten the chain, lay it flat, and measure the wearable length from clasp to closing ring, counting only the part of an extender you actually use. A 16 inch chain sits at the collarbone, 18 inches across the chest and 20 inches below it.","necklace"],
+ ["garment-length","How to measure garment length: shoulder-to-hem and waist-to-hem","Garment length runs from the starting point the retailer names to the hem, and the same number lands differently on different heights. Convert centimetres to inches before you compare, and check whether the chart means shoulder-to-hem, waist-to-hem, inseam or outseam.","clothing"]
 ];
 const notes={
  bag:"Measure the exterior bag body without handles. Strap drop is the vertical distance from the inside peak of the strap to the top of the bag. If only the total strap length is listed, you can still compare bag size.",
@@ -36,7 +36,7 @@ const workspace=previewTitle=>'<section class="studio" id="studio"><nav class="c
 const profile='<dialog id="profile-dialog"><h2>My measurements</h2><p>Measurements stay in this browser. Use a tape measure for the fields you want to calibrate.</p><div class="fields" id="profile-fields"></div><form method="dialog" class="actions"><button class="solid">Done</button><button type="button" data-action="clear-profile">Clear measurements</button></form></dialog>';
 const sharing='<dialog id="share-dialog"><h2>Share comparison</h2><p>The link includes item measurements and view settings. People with access to this site can open it.</p><label><input type="checkbox" id="include-body" style="width:auto;min-height:0"> Include my measurements</label><label for="share-link" class="wide">Comparison link</label><input type="url" id="share-link" readonly><p id="share-status" role="status"></p><form method="dialog" class="actions"><button type="button" class="solid" data-action="copy">Copy link</button><button>Done</button></form></dialog>';
 const indexedPages=new Map();
-function page(route,title,desc,content,tool="",index=true){
+function page(route,title,desc,content,tool="",index=true,lastModified=""){
  const type=tryOnTypes.get(tool);
  if(type||tool==="compare"){
   const entry='<p class="try-on-entry" data-try-on-entry><a href="/ai-try-on/'+(type?'?type='+type:'')+'">'+(tool==="bag"?'Try this bag on my photo':'Try this item on my photo')+'</a></p>';
@@ -49,11 +49,11 @@ function page(route,title,desc,content,tool="",index=true){
  const lookup=route==="/size-charts/";
  const metadata=lookupPages[route];
  if(metadata){ title=metadata.title; desc=metadata.description; }
- if(index)indexedPages.set(route,{title,description:desc});
+ if(index)indexedPages.set(route,lastModified?{title,description:desc,lastModified}:{title,description:desc});
  const siteVerification = route === "/" && origin === "https://sizechart2.com"
   ? '<meta name="waffo-verify" content="2829a14ec36a60a33685b57537a6a2e3">' : "";
  const schema=metadata?lookupMetadata(route,origin,site):(tool&&tool!=="compare")?'<script type="application/ld+json">'+JSON.stringify({"@context":"https://schema.org","@type":"WebApplication",name:title,description:desc,applicationCategory:"LifestyleApplication",operatingSystem:"Any",offers:{"@type":"Offer",price:0,priceCurrency:"USD"}})+'</script>':"";
- writeFileSync(dir+"index.html",'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+(metadata?escapeHtml(title):title)+' | '+site+'</title><meta name="description" content="'+(metadata?escapeHtml(desc):desc)+'">'+(index?(origin?'<link rel="canonical" href="'+origin+route+'">':""):'<meta name="robots" content="noindex">')+'<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">'+(route==="/pricing/"?'<link rel="stylesheet" href="/pricing.css">':"")+(lookup||route.startsWith("/size-charts/")||route==="/contact/"?'<link rel="stylesheet" href="/size-lookup.css">':"")+schema+siteVerification+'</head><body data-tool="'+tool+'"><a href="#main" class="skip">Skip to content</a>'+siteHeader(route)+'<main class="wrap" id="main">'+content+'</main>'+siteFooter()+profile+sharing+'<script type="module" src="/app.mjs"></script>'+(lookup?'<script type="module" src="/lookup-assets/client.js"></script>':'')+(route==="/contact/"?'<script type="module" src="/site-feedback.mjs"></script>':'')+'</body></html>');
+ writeFileSync(dir+"index.html",'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+(metadata?escapeHtml(title):title)+' | '+site+'</title><meta name="description" content="'+(metadata?escapeHtml(desc):desc)+'">'+(index?(origin?'<link rel="canonical" href="'+origin+route+'">':""):'<meta name="robots" content="noindex">')+'<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">'+(lastModified?'<meta property="article:modified_time" content="'+lastModified+'">':"")+(route==="/pricing/"?'<link rel="stylesheet" href="/pricing.css">':"")+(lookup||route.startsWith("/size-charts/")||route==="/contact/"?'<link rel="stylesheet" href="/size-lookup.css">':"")+schema+siteVerification+'</head><body data-tool="'+tool+'"><a href="#main" class="skip">Skip to content</a>'+siteHeader(route)+'<main class="wrap" id="main">'+content+'</main>'+siteFooter()+profile+sharing+'<script type="module" src="/app.mjs"></script>'+(lookup?'<script type="module" src="/lookup-assets/client.js"></script>':'')+(route==="/contact/"?'<script type="module" src="/site-feedback.mjs"></script>':'')+'</body></html>');
 }
 const hero=(title,subtitle)=>'<div class="hero"><div><h1>'+title+'</h1><p>'+subtitle+'</p></div><p class="hero-aside">Compare product dimensions on the same body reference.</p></div>';
 const studio=(title,subtitle,more,previewTitle=kinds.bag.title)=>hero(title,subtitle)+'<nav class="category" aria-label="Preview categories">'+categories+'</nav><div id="tool">'+workspace(previewTitle)+'</div>'+more;
@@ -113,9 +113,10 @@ guideData.forEach(([slug,title,content,key])=>{
      <p>Two bags can have the same total strap length and sit differently because of their shape and where the strap attaches.</p>
      <p>If the retailer lists only total strap length, enter it in the visualizer’s Total strap length field and use the 3D view to estimate where the bag sits. See the <a href="${link(key)}#${crossbodyExampleId}">49 cm and 53 cm crossbody comparison</a> for an example using strap drop.</p>`
   : `<p><a href="${link(key)}#necklace-length-chart">Compare the fit of common necklace lengths</a>.</p>`;
- const body=key==="clothing"?garmentMeasuringGuide:"<p>"+content+"</p>"+next;
+ const body=key==="clothing"?garmentMeasuringGuide:key==="necklace"?necklaceMeasuringGuide:"<p>"+content+"</p>"+next;
  const description=key==="bag"?"Learn how to measure crossbody strap drop, how it differs from total strap length and how to read both measurements on a handbag listing.":content.split(". ")[0]+".";
- page("/guides/"+slug+"/",title,description,read(title,body));
+ const lastModified=key==="clothing"||key==="necklace"?"2026-12-06":"";
+ page("/guides/"+slug+"/",title,description,read(title,body),"",true,lastModified);
 });
 page("/methodology/","Methodology","How Size on Me estimates item proportions and placement.",read("How estimates work",'<h2>Shared scale</h2><p>All items in a comparison use the same diagram scale. The standing figure uses reference proportions for missing fields. Chest, waist and hip circumferences set the width and depth of three separate rounded cross-sections. The curves between them form the front and side profile. The 3D view uses the same dimensions in centimetres. For crossbody bags, the standing simulation settles the bag under gravity until its strap supports it, with contact computed from the posed torso, clothing and arm surfaces. The full strap length takes priority when entered. With strap drop alone, the tool estimates the length. Jewelry close-ups share the same fitted avatar. The necklace follows the neckline, earrings attach at the ear, and rings and bracelets use a cross-section of the finger or wrist. These are static fitting estimates.</p><h2>Bag and garment placement</h2><p>Bag size is drawn directly from its dimensions. Position is estimated from carry type and strap drop, with optional reference-bag calibration for crossbody wear. Garment length is added to the selected measurement start.</p><h2>Jewelry</h2><p>Chain shape and drape are illustrative. Necklace estimates combine chain length with neck circumference and add the pendant separately. Ring sizes are nearest-reference US estimates. Always check the seller’s size definitions.</p>'));
 page("/privacy/","Privacy","How measurements and comparisons are stored.",read("Privacy",'<p>The tool calculates in your browser. It saves measurement fields and unit preferences on the current device. You can clear measurements from My Measurements. Product specs are parsed on-device.</p><p>A link carries product measurements in its fragment. If you choose to include body measurements, anyone with the link and access to the site can read them. Downloading a diagram exports the visible preview. The site loads fonts through Google Fonts.</p><p>When you sign in with Google, we store your verified email, an internal account identifier, your subscription status and plan, and your remaining uses. These details keep your account available across devices.</p><p>When you subscribe, Waffo Pancake hosts checkout and the billing portal. We send an internal account identifier to link your order, and keep billing references and paid periods to manage access. Payment card details are handled by Waffo.</p><p>When you use AI Virtual Try-On, the service temporarily stages your person and product photos in Alibaba Cloud Object Storage. Alibaba Cloud Content Moderation checks the uploads and generated images. Aidge AiTryOn processes the approved inputs to generate the preview. We request deletion of the temporary objects that we stage after processing. See the <a href="/acceptable-use/#content-moderation">Acceptable Use Policy</a> for how safety checks work.</p><p>The size conversion tool works locally in the browser. If you send feedback, the site stores your name if supplied, email address, message and submission time so the report can be reviewed and answered. For privacy questions or deletion requests, email '+supportLink+'.</p>'),"",false);
@@ -146,7 +147,7 @@ writeFileSync("dist/llms-full.txt",discovery.full);
 writeFileSync("dist/sitemap.xml",[
  '<?xml version="1.0" encoding="UTF-8"?>',
  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
- ...Array.from(indexedPages.keys(),route=>"  <url><loc>"+escapeHtml(origin+route)+"</loc></url>"),
+ ...Array.from(indexedPages,([route,entry])=>"  <url><loc>"+escapeHtml(origin+route)+"</loc>"+(entry.lastModified?"<lastmod>"+entry.lastModified+"</lastmod>":"")+"</url>"),
  "</urlset>",
  "",
 ].join("\n"));
