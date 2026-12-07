@@ -1,18 +1,15 @@
 /**
  * site-analytics.mjs - the site's browser-only analytics loader.
  *
- * This is the only module that creates analytics <script> elements. It renders
- * nothing: initAnalytics() returns undefined and touches nothing except
- * document.head. Every vendor id, token and the Plausible script URL are read
- * from lib/site-config.json (key `analyticsTags`) at runtime, so when the owner
- * changes a tag in Shipsite this file keeps working without a code change.
+ * Single client loader. Renders nothing: initAnalytics() returns null and
+ * touches nothing except document.head. Every vendor id, token, and the
+ * Plausible script URL are read from lib/site-config.json (key analyticsTags),
+ * never hardcoded and never taken from the environment.
  *
- * Wire it from the site layout, on the production build only:
- *
- *   import siteConfig from "./lib/site-config.json" with { type: "json" };
- *   import { initAnalytics, isProductionBuild } from "./site-analytics.mjs";
- *   if (isProductionBuild()) initAnalytics(siteConfig);
+ * Loads tags only when NEXT_PUBLIC_BUILD_ENV=production. Preview builds do not.
  */
+
+import siteConfig from "./lib/site-config.json" with { type: "json" };
 
 const GA4_SRC = "https://www.googletagmanager.com/gtag/js?id=";
 const CLARITY_SRC = "https://www.clarity.ms/tag/";
@@ -24,6 +21,7 @@ const appended = new Set();
 
 /**
  * Read the build environment without assuming Node globals exist.
+ * Measurement ids are not read from the environment.
  * @returns {string}
  */
 function readBuildEnv() {
@@ -56,26 +54,52 @@ export function isProductionBuild() {
 }
 
 /**
- * Pull the analytics tags out of the site config object.
- * @param {object} siteConfig parsed lib/site-config.json
+ * Pull analyticsTags from the given site config, or from lib/site-config.json.
+ * @param {object} [config]
  * @returns {object|null}
  */
-function readAnalyticsTags(siteConfig) {
-  const config = siteConfig || (typeof globalThis !== "undefined" ? globalThis.__SITE_CONFIG__ : undefined);
-  if (!config || typeof config !== "object") return null;
-  const tags = config.analyticsTags;
-  if (!tags || typeof tags !== "object") return null;
-  return tags;
+function readAnalyticsTags(config) {
+  const source = config && typeof config === "object" ? config : siteConfig;
+  if (!source || typeof source !== "object") return null;
+  const analyticsTags = source.analyticsTags;
+  if (!analyticsTags || typeof analyticsTags !== "object") return null;
+  return analyticsTags;
+}
+
+/**
+ * @param {unknown} value
+ * @returns {string}
+ */
+function tagValue(value) {
+  if (typeof value !== "string") return "";
+  return value.trim();
+}
+
+/**
+ * Script URLs may only be the vendor endpoints or the Plausible src from config.
+ * @param {string} src
+ * @param {object|null} analyticsTags
+ * @returns {boolean}
+ */
+function isAllowedScriptUrl(src, analyticsTags) {
+  if (typeof src !== "string" || src === "") return false;
+  if (src === CLOUDFLARE_SRC) return true;
+  if (src.startsWith(GA4_SRC) && src.length > GA4_SRC.length) return true;
+  if (src.startsWith(CLARITY_SRC) && src.length > CLARITY_SRC.length) return true;
+  if (src.startsWith(GTM_SRC) && src.length > GTM_SRC.length) return true;
+  const plausibleSrc = analyticsTags ? tagValue(analyticsTags.plausible && analyticsTags.plausible.src) : "";
+  return Boolean(plausibleSrc) && src === plausibleSrc;
 }
 
 /**
  * Append one vendor script to document.head (never elsewhere).
- * @param {string} src absolute vendor URL (literal or read from config)
+ * @param {string} src absolute vendor URL (literal prefix plus config id, or Plausible src from config)
+ * @param {object|null} analyticsTags
  * @param {{ async?: boolean, defer?: boolean, attributes?: Record<string, string> }} [options]
  * @returns {HTMLScriptElement|null}
  */
-function appendScript(src, { async = false, defer = false, attributes = {} } = {}) {
-  if (!src || typeof document === "undefined") return null;
+function appendScript(src, analyticsTags, { async = false, defer = false, attributes = {} } = {}) {
+  if (!isAllowedScriptUrl(src, analyticsTags) || typeof document === "undefined" || !document.head) return null;
   if (appended.has(src)) return null;
   const existing = Array.from(document.head.querySelectorAll("script[data-site-analytics]"))
     .some((script) => script.src === src || script.getAttribute("src") === src);
@@ -101,97 +125,113 @@ function appendScript(src, { async = false, defer = false, attributes = {} } = {
 /**
  * GA4: bootstrap window.dataLayer/window.gtag as ordinary code, then load gtag.js.
  * @param {string} [id]
+ * @param {object|null} analyticsTags
  */
-function loadGa4(id) {
-  if (!id) return;
+function loadGa4(id, analyticsTags) {
+  if (!isProductionBuild()) return;
+  const ga4 = tagValue(id);
+  if (!ga4) return;
   const view = window;
   view.dataLayer = view.dataLayer || [];
-  if (typeof view.gtag !== "function") {
-    view.gtag = function gtag() {
-      view.dataLayer.push(arguments);
-    };
-  }
+  view.gtag = function gtag() {
+    view.dataLayer.push(arguments);
+  };
   view.gtag("js", new Date());
-  view.gtag("config", id);
-  appendScript(GA4_SRC + id, { async: true });
+  view.gtag("config", ga4);
+  appendScript(GA4_SRC + ga4, analyticsTags, { async: true });
 }
 
 /**
  * Microsoft Clarity: queue bootstrap, then the per-project tag script.
+ * Loads only when analyticsTags.clarity is set and the build env is production.
  * @param {string} [id]
+ * @param {object|null} analyticsTags
  */
-function loadClarity(id) {
-  if (!id) return;
+function loadClarity(id, analyticsTags) {
+  if (!isProductionBuild()) return;
+  const clarity = tagValue(id);
+  if (!clarity) return;
   const view = window;
-  if (typeof view.clarity !== "function") {
-    view.clarity = function clarity() {
-      (view.clarity.q = view.clarity.q || []).push(arguments);
-    };
-  }
-  appendScript(CLARITY_SRC + id, { async: true });
+  view.clarity = view.clarity || function () {
+    (view.clarity.q = view.clarity.q || []).push(arguments);
+  };
+  appendScript(CLARITY_SRC + clarity, analyticsTags, { async: true });
 }
 
 /**
  * Google Tag Manager: dataLayer gtm.start event, then gtm.js.
  * @param {string} [id]
+ * @param {object|null} analyticsTags
  */
-function loadGtm(id) {
-  if (!id) return;
+function loadGtm(id, analyticsTags) {
+  if (!isProductionBuild()) return;
+  const gtm = tagValue(id);
+  if (!gtm) return;
   const view = window;
   view.dataLayer = view.dataLayer || [];
   view.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
-  appendScript(GTM_SRC + id, { async: true });
+  appendScript(GTM_SRC + gtm, analyticsTags, { async: true });
 }
 
 /**
  * Cloudflare Web Analytics: beacon script with the config token.
  * @param {string} [token]
+ * @param {object|null} analyticsTags
  */
-function loadCloudflare(token) {
-  if (!token) return;
-  appendScript(CLOUDFLARE_SRC, {
+function loadCloudflare(token, analyticsTags) {
+  if (!isProductionBuild()) return;
+  const cloudflare = tagValue(token);
+  if (!cloudflare) return;
+  appendScript(CLOUDFLARE_SRC, analyticsTags, {
     defer: true,
-    attributes: { "data-cf-beacon": JSON.stringify({ token }) },
+    attributes: { "data-cf-beacon": JSON.stringify({ token: cloudflare }) },
   });
 }
 
 /**
  * Plausible: script URL and domain both come from analyticsTags.plausible.
  * @param {{ src?: string, domain?: string }} [plausible]
+ * @param {object|null} analyticsTags
  */
-function loadPlausible(plausible) {
-  if (!plausible || typeof plausible !== "object" || !plausible.src) return;
+function loadPlausible(plausible, analyticsTags) {
+  if (!isProductionBuild()) return;
+  if (!plausible || typeof plausible !== "object") return;
+  const src = tagValue(plausible.src);
+  if (!src) return;
   const attributes = {};
-  if (plausible.domain) attributes["data-domain"] = plausible.domain;
-  appendScript(plausible.src, { defer: true, attributes });
+  const domain = tagValue(plausible.domain);
+  if (domain) attributes["data-domain"] = domain;
+  appendScript(src, analyticsTags, { defer: true, attributes });
 }
 
 /**
- * Load every analytics tag the site config holds, on the production build only.
+ * Load every analytics tag from lib/site-config.json, on the production build only.
  * Renders nothing; only mutates document.head. Safe to call more than once.
  *
- * @param {{ analyticsTags?: { ga4?: string, clarity?: string, gtm?: string, cloudflare?: string, plausible?: { src?: string, domain?: string } } }} [siteConfig]
- * @returns {void}
+ * @param {object} [config] site config; defaults to lib/site-config.json
+ * @returns {null}
  */
-export function initAnalytics(siteConfig) {
-  if (started) return;
-  if (typeof window === "undefined" || typeof document === "undefined") return;
-  if (!isProductionBuild()) return;
-  const tags = readAnalyticsTags(siteConfig);
-  if (!tags) return;
+export function initAnalytics(config) {
+  if (started) return null;
+  if (typeof window === "undefined" || typeof document === "undefined") return null;
+  if (!isProductionBuild()) return null;
+
+  const analyticsTags = readAnalyticsTags(config);
+  if (!analyticsTags) return null;
 
   started = true;
 
-  loadGa4(tags.ga4);
-  loadClarity(tags.clarity);
-  loadGtm(tags.gtm);
-  loadCloudflare(tags.cloudflare);
-  loadPlausible(tags.plausible);
+  if (analyticsTags.ga4) loadGa4(analyticsTags.ga4, analyticsTags);
+  if (analyticsTags.clarity) loadClarity(analyticsTags.clarity, analyticsTags);
+  if (analyticsTags.gtm) loadGtm(analyticsTags.gtm, analyticsTags);
+  if (analyticsTags.cloudflare) loadCloudflare(analyticsTags.cloudflare, analyticsTags);
+  if (analyticsTags.plausible) loadPlausible(analyticsTags.plausible, analyticsTags);
+
+  return null;
 }
 
 export default initAnalytics;
 
-// If a page has already injected the parsed config, start without being called.
-if (typeof window !== "undefined" && typeof document !== "undefined" && globalThis.__SITE_CONFIG__) {
-  initAnalytics(globalThis.__SITE_CONFIG__);
+if (typeof window !== "undefined" && typeof document !== "undefined") {
+  initAnalytics(siteConfig);
 }
