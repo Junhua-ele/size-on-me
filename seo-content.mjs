@@ -25,7 +25,10 @@ export const toolSeo = {
   },
   clothing: {
     intro: "Enter your height and a garment’s length to estimate where the hem will fall. Compare dresses, tops, skirts or pants using the measurement point listed by the retailer.",
-    description: "Preview dress length by height and see where the hem lands. Compare lengths for dresses, tops, skirts and pants on an adjustable body reference.",
+    title: "Clothing Length Visualizer, a garment sizer",
+    h1: "Clothing length visualizer, a garment sizer",
+    lastModified: "2026-12-05",
+    description: "Preview dress length by height and see where the hem lands. Compare lengths for dresses, tops, skirts and pants with this garment sizer.",
     guide: ["garment-length", "How to measure garment length"],
     extra: `<section class="guides" id="dress-length-by-height">
       <h2>Where will this dress length hit?</h2>
@@ -36,6 +39,17 @@ export const toolSeo = {
         <tbody>${dressRows}</tbody>
       </table>
       <p>For your own preview, choose Dress, enter the retailer’s shoulder-to-hem length and adjust your height. If you know your shoulder-to-waist and waist-to-knee measurements, you can enter those too.</p>
+    </section>
+    <section class="guides" id="garment-sizer-answers">
+      <h2>What does a garment sizer show?</h2>
+      <p>A garment sizer puts a listed length on a body at your height so you can see the hem before you order. Enter your height and the length from the listing; this clothing length visualizer marks where that hem falls. Compare two lengths, share the result, or download the diagram. It does not choose a bust, waist, or hip size. Use the size chart for those.</p>
+      <h2>How do you read garment length?</h2>
+      <p>Garment length is the distance from the point the retailer starts measuring to the hem, and that starting point changes the answer. Shoulder-to-hem runs from the shoulder, or from the high point of the shoulder when the listing says HPS, down to the hem of a dress, coat, or top. Waist-to-hem starts at the top of the waistband, which is how skirts are usually measured. For trousers, the inseam is the inner length from the crotch seam to the hem, and the outseam is the outer length from the waistband to the hem. A 30 in inseam is not a 30 in outseam. Match the starting point in the listing before you compare two numbers.</p>
+      <h2>Where does the same clothes length fall on another height?</h2>
+      <p>Clothes length stays fixed while the body under it changes. The 110 cm shoulder-to-hem dress in the table above lands about 30 cm below the knee at 160 cm and about 23 cm below the knee at 175 cm. Heels, torso length, and where you want the hem to sit all move that line, so read the length on your own height rather than on a model.</p>
+      <h2>Should a clothing meter reading go in centimetres or inches?</h2>
+      <p>A clothing meter is the tape you run from the retailer starting point to the hem. Read the marks you actually used, centimetres or inches, and enter that same unit. One inch is 2.54 cm, so 110 cm is 43.3 in and 100 cm is 39.4 in. If the listing is in inches, switch the page to inches and type the listed figure. Converting it yourself and then switching units counts the length twice.</p>
+      <p>Measuring steps are in <a href="/guides/garment-length/">how to measure garment length</a>. Other body references start on the <a href="/">home page</a>.</p>
     </section>`,
   },
   necklace: {

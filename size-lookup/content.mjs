@@ -15,8 +15,8 @@ export function escapeHtml(value) {
 }
 
 function rich(value = "") {
-  return escapeHtml(value).replace(/\[([^\]]+)\]\((\/about\/|\/contact\/)\)/g, (_, text, url) =>
-    '<a href="' + routes[url] + '">' + text + "</a>");
+  return escapeHtml(value).replace(/\[([^\]]+)\]\((\/about\/|\/contact\/|\/clothing-length-visualizer\/|\/guides\/garment-length\/)\)/g, (_, text, url) =>
+    '<a href="' + (routes[url] || url) + '">' + text + "</a>");
 }
 
 function remapLinks(value, origin) {
