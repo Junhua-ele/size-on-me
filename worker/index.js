@@ -5,6 +5,65 @@ import { tryOnRoute } from "./try-on.js";
 
 const contactPath = "/api/contact";
 
+const analyticsTags = {
+  plausible: { src: "https://plausible.shipsolo.io/js/script.js" },
+};
+
+const analyticsScriptHosts = [
+  "https://www.googletagmanager.com",
+  "https://*.google-analytics.com",
+  "https://*.clarity.ms",
+  "https://static.cloudflareinsights.com",
+  "https://cloudflareinsights.com",
+];
+
+function plausibleScriptSource(tags) {
+  const src = tags && tags.plausible && tags.plausible.src;
+  if (typeof src !== "string") return "";
+  try {
+    const host = new URL(src).host;
+    return host ? "https://" + host : "";
+  } catch {
+    return "";
+  }
+}
+
+function analyticsScriptSources() {
+  const plausible = plausibleScriptSource(analyticsTags);
+  return plausible ? analyticsScriptHosts.concat(plausible) : analyticsScriptHosts.slice();
+}
+
+function isProductionRequest(url, env) {
+  if (url.hostname === "sizechart2.com" || url.hostname === "www.sizechart2.com") return true;
+  const buildEnv = env && (env.NEXT_PUBLIC_BUILD_ENV || env.BUILD_ENV);
+  return buildEnv === "production";
+}
+
+function contentSecurityPolicy(existing) {
+  const sources = analyticsScriptSources();
+  if (!existing) {
+    return "script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: " + sources.join(" ");
+  }
+  const directives = existing.split(";").map((part) => part.trim()).filter(Boolean);
+  let sawScript = false;
+  const next = directives.map((directive) => {
+    const parts = directive.split(/\s+/);
+    const name = parts[0];
+    if (name !== "script-src" && name !== "script-src-elem") return directive;
+    sawScript = true;
+    for (const source of sources) {
+      if (!parts.includes(source)) parts.push(source);
+    }
+    return parts.join(" ");
+  });
+  if (!sawScript) {
+    const fallback = directives.find((directive) => directive.startsWith("default-src "));
+    const base = fallback ? fallback.slice("default-src ".length) : "'self' 'unsafe-inline' 'unsafe-eval' blob:";
+    next.push("script-src " + base + " " + sources.join(" "));
+  }
+  return next.join("; ");
+}
+
 function json(data, status = 200) {
   return Response.json(data, { status, headers: { "Cache-Control": "no-store" } });
 }
@@ -111,6 +170,9 @@ export default {
       "ETag": etag,
     });
     if (["/account/", "/pricing/"].includes(pathname)) headers.set("Referrer-Policy", "no-referrer");
+    if (isProductionRequest(url, env) && String(type).includes("text/html")) {
+      headers.set("Content-Security-Policy", contentSecurityPolicy(headers.get("Content-Security-Policy")));
+    }
     if (request.headers.get("If-None-Match") === etag) return new Response(null, { status: 304, headers });
     if (request.method === "HEAD") return new Response(null, { headers });
 
