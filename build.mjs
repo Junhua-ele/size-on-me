@@ -69,13 +69,16 @@ const homeContent=JSON.parse(readFileSync(new URL("./size-lookup/home.json",impo
 const routingIds=new Set(homeToolRouting.sections.map(({id})=>id));
 const homeSectionOrder=[homeContent.sectionOrder,homeContent.homeSections,homeContent.routingSections,homeContent.sections?.map(({id})=>id)]
  .find(list=>Array.isArray(list)&&list.some(id=>routingIds.has(id)))??[];
+// The copy for those four routing blocks can live in size-lookup/home.json as
+// routingContent: [{id,title,body:[...]}], matched to the homeToolRouting section ids.
+const homeRoutingContent=new Map((homeContent.routingContent??[]).map(section=>[section.id,section]));
 const homeOrderedSections=(()=>{
  const rank=id=>{const at=homeSectionOrder.indexOf(id);return at<0?homeSectionOrder.length:at;};
  return homeToolRouting.sections.map((section,index)=>({section,index}));
 })();
 const homeRoutingSections=homeOrderedSections
  .sort((a,b)=>{const rank=id=>{const at=homeSectionOrder.indexOf(id);return at<0?homeSectionOrder.length:at;};return rank(a.section.id)-rank(b.section.id)||a.index-b.index;})
- .map(({section})=>section)
+ .map(({section})=>homeRoutingContent.get(section.id)??section)
  .map(({id,title,body})=>'<section class="guides" id="'+id+'"><h2>'+title+'</h2>'+body.map(paragraph=>'<p>'+paragraph+'</p>').join("")+'</section>')
  .join("");
 page("/",homeToolRouting.title,homeToolRouting.description,studio(homeToolRouting.h1,homeToolRouting.intro,homeRoutingSections+'<p class="sizing-lookup-link"><a href="/size-charts/">Convert clothing, shoe and ring sizes</a></p>'+guides()),"bag",true,homeToolRouting.lastModified);
