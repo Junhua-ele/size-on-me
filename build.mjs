@@ -4,7 +4,7 @@ import { escapeHtml,lookupAbout,lookupDiscovery,lookupFeedback,lookupMetadata,lo
 import { kinds,ringSizes } from "./dist/model.mjs";
 import { tryOnTypes } from "./dist/try-on-context.mjs";
 import { pricingPage } from "./pricing.mjs";
-import { garmentMeasuringGuide, necklaceLengths, necklaceMeasuringGuide, strapDropDiagram, toolSeo } from "./seo-content.mjs";
+import { garmentMeasuringGuide, handbagMeasurementConversions, handbagSizeBands, handbagSizeVisualizer, handbagStrapDropTable, homeToolRouting, necklaceLengths, necklaceMeasuringGuide, strapDropDiagram, toolSeo } from "./seo-content.mjs";
 import { acceptableUseContent, supportLink, termsContent } from "./policies.mjs";
 const productionBuild=process.env.NEXT_PUBLIC_BUILD_ENV==="production";
 const analyticsTags=JSON.parse(readFileSync(new URL("./lib/site-config.json",import.meta.url),"utf8")).analyticsTags??{};
@@ -57,11 +57,28 @@ function page(route,title,desc,content,tool="",index=true,lastModified=""){
  const siteVerification = route === "/" && origin === "https://sizechart2.com"
   ? '<meta name="waffo-verify" content="2829a14ec36a60a33685b57537a6a2e3">' : "";
  const schema=metadata?lookupMetadata(route,origin,site):(tool&&tool!=="compare")?'<script type="application/ld+json">'+JSON.stringify({"@context":"https://schema.org","@type":"WebApplication",name:title,description:desc,applicationCategory:"LifestyleApplication",operatingSystem:"Any",offers:{"@type":"Offer",price:0,priceCurrency:"USD"}})+'</script>':"";
- writeFileSync(dir+"index.html",'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+(metadata?escapeHtml(title):title)+' | '+site+'</title><meta name="description" content="'+(metadata?escapeHtml(desc):desc)+'">'+(index?(origin?'<link rel="canonical" href="'+origin+route+'">':""):'<meta name="robots" content="noindex">')+'<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">'+(lastModified?'<meta property="article:modified_time" content="'+lastModified+'">':"")+(route==="/pricing/"?'<link rel="stylesheet" href="/pricing.css">':"")+(lookup||route.startsWith("/size-charts/")||route==="/contact/"?'<link rel="stylesheet" href="/size-lookup.css">':"")+schema+siteVerification+analyticsLoader+'</head><body data-tool="'+tool+'"><a href="#main" class="skip">Skip to content</a>'+siteHeader(route)+'<main class="wrap" id="main">'+content+'</main>'+siteFooter()+profile+sharing+'<script type="module" src="/app.mjs"></script>'+(lookup?'<script type="module" src="/lookup-assets/client.js"></script>':'')+(route==="/contact/"?'<script type="module" src="/site-feedback.mjs"></script>':'')+'</body></html>');
+ writeFileSync(dir+"index.html",'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+(metadata?escapeHtml(title):title)+' | '+site+'</title><meta name="description" content="'+(metadata?escapeHtml(desc):desc)+'">'+(index?(origin?'<link rel="canonical" href="'+origin+route+'">':""):'<meta name="robots" content="noindex">')+'<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">'+(lastModified?'<meta property="article:modified_time" content="'+lastModified+'">':"")+(route==="/pricing/"?'<link rel="stylesheet" href="/pricing.css">':"")+(lookup||route.startsWith("/size-charts/")||route==="/contact/"?'<link rel="stylesheet" href="/size-lookup.css">':"")+schema+siteVerification+analyticsLoader+'</head><body data-tool="'+tool+'"><a href="#main" class="skip">Skip to content</a>'+siteHeader(route)+'<main class="wrap" id="main">'+content+'</main>'+siteFooter()+profile+sharing+'<script type="module" src="/app.mjs"></script>'+(lookup?'<script type="module" src="/lookup-assets/client.js"></script>':'')+(route==="/contact/"?'<script type="module" src="/site-feedback.mjs"></script>':'')+(route==="/handbag-size-visualizer/"?'<script type="module" src="/bag-visualizer.mjs"></script>':'')+'</body></html>');
 }
 const hero=(title,subtitle)=>'<div class="hero"><div><h1>'+title+'</h1><p>'+subtitle+'</p></div><p class="hero-aside">Compare product dimensions on the same body reference.</p></div>';
 const studio=(title,subtitle,more,previewTitle=kinds.bag.title)=>hero(title,subtitle)+'<nav class="category" aria-label="Preview categories">'+categories+'</nav><div id="tool">'+workspace(previewTitle)+'</div>'+more;
-page("/","Size charts and on-body previews","See how a bag, necklace or garment measures up on you. Enter product dimensions or paste a listing and compare at the same scale.",studio('See how it <i>sizes up</i> on you.','Compare bags, jewelry and clothing on a body reference you can adjust to your measurements.', '<p class="sizing-lookup-link"><a href="/size-charts/">Convert clothing, shoe and ring sizes</a></p>'+guides()),"bag");
+const homeContent=JSON.parse(readFileSync(new URL("./size-lookup/home.json",import.meta.url),"utf8"));
+// Home-page section order is content, not code: size-lookup/home.json can list the
+// routing section ids in sectionOrder, homeSections or routingSections, or reuse the
+// same ids in its own sections array, and the four home blocks follow that order
+// without this file changing.
+const routingIds=new Set(homeToolRouting.sections.map(({id})=>id));
+const homeSectionOrder=[homeContent.sectionOrder,homeContent.homeSections,homeContent.routingSections,homeContent.sections?.map(({id})=>id)]
+ .find(list=>Array.isArray(list)&&list.some(id=>routingIds.has(id)))??[];
+const homeOrderedSections=(()=>{
+ const rank=id=>{const at=homeSectionOrder.indexOf(id);return at<0?homeSectionOrder.length:at;};
+ return homeToolRouting.sections.map((section,index)=>({section,index}));
+})();
+const homeRoutingSections=homeOrderedSections
+ .sort((a,b)=>{const rank=id=>{const at=homeSectionOrder.indexOf(id);return at<0?homeSectionOrder.length:at;};return rank(a.section.id)-rank(b.section.id)||a.index-b.index;})
+ .map(({section})=>section)
+ .map(({id,title,body})=>'<section class="guides" id="'+id+'"><h2>'+title+'</h2>'+body.map(paragraph=>'<p>'+paragraph+'</p>').join("")+'</section>')
+ .join("");
+page("/",homeToolRouting.title,homeToolRouting.description,studio(homeToolRouting.h1,homeToolRouting.intro,homeRoutingSections+'<p class="sizing-lookup-link"><a href="/size-charts/">Convert clothing, shoe and ring sizes</a></p>'+guides()),"bag",true,homeToolRouting.lastModified);
 const strapGuidePath="/guides/strap-drop/";
 const crossbodyExampleId="crossbody-example";
 const crossbodyExampleRows=kinds.bag.demo.slice(0,2).map(({width,height,depth,drop},index)=>
@@ -86,6 +103,34 @@ for(const [key,k] of Object.entries(kinds)){
  const extra=key==="bag"?crossbodyExample:seo.extra??"";
  page(link(key),k.title,seo.description??notes[key],studio(k.title,intro,more+extra,k.title),key);
 }
+const handbagTables={sizeBands:handbagSizeBands,strapDrop:handbagStrapDropTable,conversions:handbagMeasurementConversions};
+const comparisonTable=({caption,columns,rows})=>'<table class="comparison-table"><caption>'+escapeHtml(caption)+'</caption><thead><tr>'+columns.map(column=>'<th scope="col">'+escapeHtml(column)+'</th>').join("")+'</tr></thead><tbody>'+rows.map(cells=>'<tr>'+cells.map((cell,index)=>index?('<td>'+escapeHtml(cell)+'</td>'):('<th scope="row">'+escapeHtml(cell)+'</th>')).join("")+'</tr>').join("")+'</tbody></table>';
+const bagLengthField=(id,name,value)=>'<label>'+name+' <span class="bag-unit" data-bag-unit>cm</span><input id="'+id+'" type="number" inputmode="decimal" min="1" max="240" step="0.5" value="'+value+'" data-bag-length></label>';
+const handbagTool='<section class="studio" id="bag-size-visualizer" aria-label="Handbag size visualizer">'
+ +'<form class="editor" id="bag-visualizer-form"><div class="panel-head"><h2>Enter bag and body measurements</h2></div><div class="body-panel">'
+ +'<fieldset class="bag-field"><legend>Bag A</legend><div class="fields">'+bagLengthField("bag-a-width","Width",28)+bagLengthField("bag-a-height","Height",20)+bagLengthField("bag-a-depth","Depth",10)+bagLengthField("bag-a-drop","Strap drop",53)+'</div></fieldset>'
+ +'<fieldset class="bag-field"><legend>Bag B</legend><div class="fields">'+bagLengthField("bag-b-width","Width",22)+bagLengthField("bag-b-height","Height",15)+bagLengthField("bag-b-depth","Depth",7)+bagLengthField("bag-b-drop","Strap drop",49)+'</div></fieldset>'
+ +'<fieldset class="bag-field"><legend>Body reference</legend><div class="fields">'+bagLengthField("bag-body-height","Height",165)+bagLengthField("bag-body-torso","Shoulder to hip",58)+'<label>Carry<select id="bag-carry"><option value="crossbody">Crossbody</option><option value="shoulder">On one shoulder</option></select></label><label>Units<select id="bag-units"><option value="cm">Centimetres</option><option value="in">Inches</option></select></label></div></fieldset>'
+ +'<p class="muted">Each figure is drawn in your browser from these numbers. Nothing is uploaded.</p></div></form>'
+ +'<section class="preview" aria-label="Bags on the body reference"><div class="visual-head"><h2 id="bag-visualizer-title" tabindex="-1">Bag A and bag B on a 165 cm reference</h2></div>'
+ +'<div class="visuals" id="bag-visualizer-figures"><figure class="figure"><div class="bag-figure" id="bag-visualizer-figure-a"></div><figcaption>Bag A<small id="bag-visualizer-caption-a">Enter dimensions to draw bag A</small></figcaption></figure>'
+ +'<figure class="figure"><div class="bag-figure" id="bag-visualizer-figure-b"></div><figcaption>Bag B<small id="bag-visualizer-caption-b">Enter dimensions to draw bag B</small></figcaption></figure></div>'
+ +'<noscript><p class="muted">The figures need JavaScript. The size tables, measuring steps and questions below work without it.</p></noscript>'
+ +'<div class="summary" id="bag-visualizer-summary" aria-live="polite"><p>Enter bag width, height and strap drop to see both bags on the reference figure.</p></div></section></section>';
+const handbagSteps='<section class="guides" id="handbag-size-visualizer-steps"><h2>How to use the handbag size visualizer</h2><ol>'+handbagSizeVisualizer.toolSteps.map(step=>'<li>'+step+'</li>').join("")+'</ol></section>';
+const handbagSizeSections=handbagSizeVisualizer.sections.map(({id,title,body=[],steps,table,listing,conversions,after})=>'<section class="guides" id="'+id+'"><h2>'+title+'</h2>'
+ +body.map(paragraph=>'<p>'+paragraph+'</p>').join("")
+ +(steps?'<ol>'+steps.map(step=>'<li>'+step+'</li>').join("")+'</ol>':"")
+ +(table?comparisonTable(handbagTables[table]):"")
+ +(listing?'<p>'+listing+'</p>':"")
+ +(conversions?comparisonTable(handbagTables[conversions]):"")
+ +(after?'<p>'+after+'</p>':"")
+ +'</section>').join("");
+const handbagLinkList=entries=>'<ul>'+entries.map(({href,label,note})=>'<li><a href="'+href+'">'+label+'</a>'+(note?' — '+note:'')+'</li>').join("")+'</ul>';
+const handbagLinks='<section class="guides" id="handbag-size-visualizer-links"><h2>Related visualizers and measuring guides</h2><h3>Start here</h3>'+handbagLinkList([handbagSizeVisualizer.links.hub])+'<h3>Other size visualizers</h3>'+handbagLinkList(handbagSizeVisualizer.links.siblings)+'<h3>Measuring guides</h3>'+handbagLinkList(handbagSizeVisualizer.links.guides)+'</section>';
+const handbagFaqSection='<section class="guides" id="handbag-size-visualizer-faq"><h2>Questions about handbag size and crossbody strap drop</h2>'+handbagSizeVisualizer.faq.map(({question,answer})=>'<details><summary>'+escapeHtml(question)+'</summary><p>'+answer+'</p></details>').join("")+'</section>';
+const handbagPageContent=hero(handbagSizeVisualizer.h1,handbagSizeVisualizer.intro)+handbagTool+handbagSteps+handbagSizeSections+handbagFaqSection+handbagLinks+'<section class="guides"><p class="muted">'+handbagSizeVisualizer.footnote+'</p></section>';
+page(handbagSizeVisualizer.path,handbagSizeVisualizer.title,handbagSizeVisualizer.description,handbagPageContent,"",true,handbagSizeVisualizer.lastModified);
 const read=(title,content)=>'<article class="reading"><h1>'+title+'</h1>'+content+'</article>';
 page('/pricing/', 'Pricing', 'Compare Free, Plus and Pro for size comparisons and AI photo try-on for bags, clothing and jewelry.', pricingPage);
 page('/account/','Your account','Sign in to view your subscription and remaining uses.',read('Your account',`<section class="account-panel" aria-label="Account details">
@@ -141,6 +186,7 @@ writeFileSync('dist/ai-try-on/index.html',tryOnLanding.replace("</head>",()=>ana
 for(const name of ['try-on.css','try-on.mjs','LICENSE-PoseWear.txt',...readdirSync('ai-try-on/gallery').filter(name=>name.endsWith('.jpg')).map(name=>'gallery/'+name)]){
  copyFileSync('ai-try-on/'+name,'dist/ai-try-on/'+name);
 }
+copyFileSync('bag-visualizer.mjs','dist/bag-visualizer.mjs');
 indexedPages.set("/ai-try-on/",{
  title:"AI Virtual Try-On",
  description:"Preview clothing, bags and jewelry on your photo or browse before-and-after examples.",
