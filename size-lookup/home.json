@@ -1,4 +1,38 @@
 {
+  "sectionOrder": ["tool-first", "pick-your-question", "handover", "one-measuring-line"],
+  "routingContent": [
+    {
+      "id": "tool-first",
+      "title": "Tool first: paste specs or enter dimensions",
+      "body": [
+        "Paste product specs or enter dimensions directly and the reference draws each item at scale. The workspace, the unit toggle, the body fields and the share and download actions stay exactly where they were, so the tool is still the first thing on the page."
+      ]
+    },
+    {
+      "id": "pick-your-question",
+      "title": "Pick your question: bags / necklaces / garments",
+      "body": [
+        "For a bag size comparison on body, pick Bags and open the <a href=\"/handbag-size-visualizer/\">handbag size visualizer</a>. For where a chain falls, pick Necklaces and go to the <a href=\"/necklace-length-visualizer/\">necklace length visualizer</a>. For where a hem lands, pick Clothing and use the <a href=\"/clothing-length-visualizer/\">clothing length visualizer</a>. A label conversion belongs to the <a href=\"/size-charts/\">international clothing size</a> lookup."
+      ]
+    },
+    {
+      "id": "handover",
+      "title": "Each question hands over to its own tool page",
+      "body": [
+        "Bags continue in the <a href=\"/handbag-size-visualizer/\">handbag size visualizer</a>, chains in the <a href=\"/necklace-length-visualizer/\">necklace length visualizer</a>, garments in the <a href=\"/clothing-length-visualizer/\">clothing length visualizer</a>, and a label conversion in the <a href=\"/size-charts/\">international clothing size</a> lookup.",
+        "Each of those pages carries the fields, the reference tables and the questions for its own measurement, so no question is answered twice."
+      ]
+    },
+    {
+      "id": "one-measuring-line",
+      "title": "One measuring line per item, details stay on its own page",
+      "body": [
+        "Bag: measure the body without handles and the strap drop straight down from the inside peak of the strap to the top edge, then enter both in the <a href=\"/handbag-size-visualizer/\">handbag size visualizer</a>.",
+        "Necklace: measure the chain you actually wear, counting only the part of an extender you fasten, and let the <a href=\"/necklace-length-visualizer/\">necklace length visualizer</a> place it.",
+        "Garment: measure from the starting point the retailer names, shoulder-to-hem or waist-to-hem, down to the hem, and the <a href=\"/clothing-length-visualizer/\">clothing length visualizer</a> shows where that hem lands."
+      ]
+    }
+  ],
   "title": "Size Chart: Find Your Size in US, UK and EU",
   "description": "Convert US, UK and EU clothing sizes or estimate a size from bust, waist and hip measurements. See the matched reference row and any brand sizing note.",
   "h1": "Size chart: find your size in US, UK and EU",
