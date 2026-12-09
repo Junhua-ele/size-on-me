@@ -9,6 +9,8 @@ const analyticsTags = {
   plausible: { src: "https://plausible.shipsolo.io/js/script.js" },
 };
 
+// Fixed analytics script hosts; the Plausible script host is derived from
+// analyticsTags (lib/site-config.json) so an owner-side change needs no code.
 const analyticsScriptHosts = [
   "https://www.googletagmanager.com",
   "https://*.google-analytics.com",
@@ -21,16 +23,18 @@ function plausibleScriptSource(tags) {
   const src = tags && tags.plausible && tags.plausible.src;
   if (typeof src !== "string") return "";
   try {
-    const host = new URL(src).host;
-    return host ? "https://" + host : "";
+    const origin = new URL(src).origin;
+    return origin && origin !== "null" ? origin : "";
   } catch {
     return "";
   }
 }
 
 function analyticsScriptSources() {
+  const sources = new Set(analyticsScriptHosts);
   const plausible = plausibleScriptSource(analyticsTags);
-  return plausible ? analyticsScriptHosts.concat(plausible) : analyticsScriptHosts.slice();
+  if (plausible) sources.add(plausible);
+  return Array.from(sources);
 }
 
 function isProductionRequest(url, env) {
