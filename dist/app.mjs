@@ -27,6 +27,54 @@ const choose=(map,selected,action)=>'<div class="chips">'+Object.entries(map).ma
 const number=(scope,key,label,value,placeholder)=>'<label>'+label+' ('+unit+')<input type="number" inputmode="decimal" min=".01" max="'+(unit==="cm"?400:157.49)+'" step="any" data-'+scope+'="'+key+'" value="'+asUnit(value)+'"'+(placeholder?' placeholder="'+asUnit(placeholder)+'"':'')+'></label>';
 const presets=()=>structuredClone(kinds[kind].demo.slice(0,2));
 const shareDialog=$("#share-dialog");
+// Funnel events for the tool. /site-analytics.js already loads the site's own
+// analytics tag on every page, so nothing new is loaded or configured here:
+// each event is handed to the tag the page already carries. Names are
+// snake_case and params are plain scalars so they read in the current stats.
+const trackedEvents=new Set();
+const toolNames={bag:"handbag_size_visualizer",necklace:"necklace_length_visualizer",clothing:"clothing_length_visualizer",bracelet:"bracelet_size_visualizer",earring:"earring_size_visualizer",ring:"ring_size_visualizer"};
+function trackEvent(name,params){
+ const clean={};
+ for(const [key,value] of Object.entries({page_path:location.pathname,...params})){
+  if(value===null||value===undefined||value==="")continue;
+  clean[key]=typeof value==="number"?value:String(value);
+ }
+ if(typeof window.gtag==="function"){try{window.gtag("event",name,clean);}catch{}}
+ else{
+  const api=window.siteAnalytics||window.shipsiteAnalytics;
+  if(api&&typeof api.track==="function"){try{api.track(name,clean);}catch{}}
+  else{try{(window.dataLayer=window.dataLayer||[]).push({event:name,...clean});}catch{}}
+ }
+ try{document.dispatchEvent(new CustomEvent("site:analytics",{detail:{event:name,params:clean}}));}catch{}
+}
+function trackOnce(key,name,params){
+ if(trackedEvents.has(key))return;
+ trackedEvents.add(key);
+ trackEvent(name,params);
+}
+function trackToolUse(method){
+ trackOnce("tool_used:"+kind,"tool_used",{tool_kind:kind,tool_name:toolNames[kind]||kind,input_method:method});
+}
+const necklaceSegment=length=>{
+ const inches=length/2.54;
+ return inches<16?"choker":inches<18?"collarbone":inches<20?"princess":inches<26?"matinee":inches<35?"opera":"rope";
+};
+function toolOutcome(k){
+ const item=items[active]&&Object.keys(items[active]).length?items[active]:items.find(candidate=>candidate&&Object.keys(candidate).length);
+ if(!item)return null;
+ if(k==="bag")return item.width&&item.height?{result_kind:item.strap||item.drop?"bag_placement":"bag_size",result_value:Math.round(item.width)}:null;
+ if(k==="clothing")return item.length?{result_kind:"garment_hem",result_value:Math.round(item.length)}:null;
+ if(k==="necklace")return item.length?{result_kind:"necklace_drop",result_band:necklaceSegment(item.length)}:null;
+ if(k==="bracelet")return item.length?{result_kind:"bracelet_length"}:item.diameter?{result_kind:"bracelet_diameter"}:null;
+ if(k==="earring")return item.length?{result_kind:"earring_drop"}:item.diameter?{result_kind:"hoop_diameter"}:null;
+ if(k==="ring")return item.diameter?{result_kind:"ring_size"}:null;
+ return null;
+}
+function trackToolResult(method){
+ const outcome=toolOutcome(kind);
+ if(!outcome)return;
+ trackOnce("tool_result:"+kind+":"+outcome.result_kind,"tool_result",{tool_kind:kind,tool_name:toolNames[kind]||kind,input_method:method,result_unit:"cm",...outcome});
+}
 
 function restore(){
   const value=readComparison(location.hash);
@@ -250,8 +298,10 @@ document.addEventListener("input",event=>{
   document.querySelectorAll('[data-body="'+key+'"]').forEach(linked=>{if(linked!==field)linked.value=asUnit(target[key]);});
  }
  renderPreview();
+ trackToolUse(field.dataset.body?"body_measurements":"manual");
+ trackToolResult(field.dataset.body?"body_measurements":"manual");
 });
-document.addEventListener("change",event=>{if(event.target.id==="garment"){items[active].type=event.target.value;renderPreview();}});
+document.addEventListener("change",event=>{if(event.target.id==="garment"){items[active].type=event.target.value;renderPreview();trackToolResult("manual");}});
 document.addEventListener("click",async event=>{
  const el=event.target.closest("[data-action]");
  if(!el)return;
@@ -271,7 +321,7 @@ document.addEventListener("click",async event=>{
  case "add":items.push({});active=items.length-1;clearPaste();break;
  case "remove":items.splice(active,1);active=Math.max(0,active-1);clearPaste();break;
  case "swap":if(items.length>1){[items[0],items[1]]=[items[1],items[0]];clearPaste();}break;
- case "demo":items=presets();active=0;longestStrap=false;entryMode=null;clearPaste();renderEditor();$("#preview-title").focus();return;
+ case "demo":items=presets();active=0;longestStrap=false;entryMode=null;clearPaste();renderEditor();trackToolUse("example");trackToolResult("example");$("#preview-title").focus();return;
  case "mode":mode3d=!mode3d;save("som.view",mode3d?"3d":"diagram");renderPreview();$("#view-buttons [data-action=mode]")?.focus();return;
  case "reset-camera":threeView?.reset();return;
  case "overlay":overlay=!overlay;renderPreview();$("#view-buttons [data-action=overlay]")?.focus();return;
@@ -279,6 +329,7 @@ document.addEventListener("click",async event=>{
  case "parse":{
   candidates=parseSpecs(pasteText,kind,unit);
   status=Object.keys(candidates.values).length?(kind==="bag"?"Check labels and units against the listing. Unlabeled bag dimensions use width × height × depth.":"Check the measurements and their starting points against the listing."):"No supported dimensions found. Try a label and a unit, such as "+kinds[kind].sample+".";
+  if(Object.keys(candidates.values).length)trackToolUse("paste");
   break;
  }
  case "apply":{
@@ -294,6 +345,8 @@ document.addEventListener("click",async event=>{
   entryMode=null;
   renderEditor();
   $("#preview-title").focus();
+  trackToolUse("paste");
+  trackToolResult("paste");
   return;
  }
  case "share":$("#include-body").checked=false;$("#share-link").value=makeLink();$("#share-status").textContent="";shareDialog.showModal();return;
