@@ -2,14 +2,15 @@ import { assets } from "./assets.js";
 import { accountRoute } from "./accounts.js";
 import { billingRoute } from "./billing.js";
 import { tryOnRoute } from "./try-on.js";
+import siteConfig from "../lib/site-config.json";
 
 const contactPath = "/api/contact";
 
-const analyticsTags = {
-  plausible: { src: "https://plausible.shipsolo.io/js/script.js" },
-};
+// Analytics tags live in lib/site-config.json; nothing here hardcodes an id or
+// a Plausible URL, so an owner-side change needs no code.
+const analyticsTags = (siteConfig && siteConfig.analyticsTags) || {};
 
-// Fixed analytics script hosts; the Plausible script host is derived from
+// Fixed analytics hosts; the Plausible script host is derived from
 // analyticsTags (lib/site-config.json) so an owner-side change needs no code.
 const analyticsScriptHosts = [
   "https://www.googletagmanager.com",
@@ -43,28 +44,46 @@ function isProductionRequest(url, env) {
   return buildEnv === "production";
 }
 
+function appendSources(directive, sources) {
+  const parts = directive.split(/\s+/);
+  for (const source of sources) {
+    if (!parts.includes(source)) parts.push(source);
+  }
+  return parts.join(" ");
+}
+
 function contentSecurityPolicy(existing) {
   const sources = analyticsScriptSources();
   if (!existing) {
-    return "script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: " + sources.join(" ");
+    return (
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: " + sources.join(" ") + "; " +
+      "connect-src 'self' " + sources.join(" ")
+    );
   }
   const directives = existing.split(";").map((part) => part.trim()).filter(Boolean);
   let sawScript = false;
+  let sawConnect = false;
   const next = directives.map((directive) => {
-    const parts = directive.split(/\s+/);
-    const name = parts[0];
-    if (name !== "script-src" && name !== "script-src-elem") return directive;
-    sawScript = true;
-    for (const source of sources) {
-      if (!parts.includes(source)) parts.push(source);
+    const name = directive.split(/\s+/)[0];
+    if (name === "script-src" || name === "script-src-elem") {
+      sawScript = true;
+      return appendSources(directive, sources);
     }
-    return parts.join(" ");
+    if (name === "connect-src") {
+      sawConnect = true;
+      return appendSources(directive, sources);
+    }
+    // Only widen an img-src that already exists; the vendors' image beacons
+    // need it, but creating one from scratch would break the site's own images.
+    if (name === "img-src") return appendSources(directive, sources);
+    return directive;
   });
   if (!sawScript) {
     const fallback = directives.find((directive) => directive.startsWith("default-src "));
     const base = fallback ? fallback.slice("default-src ".length) : "'self' 'unsafe-inline' 'unsafe-eval' blob:";
     next.push("script-src " + base + " " + sources.join(" "));
   }
+  if (!sawConnect) next.push("connect-src 'self' " + sources.join(" "));
   return next.join("; ");
 }
 
