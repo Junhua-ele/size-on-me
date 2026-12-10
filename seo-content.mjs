@@ -322,7 +322,7 @@ export const toolSeo = {
     extra: `<section class="guides" id="bangle-inner-diameter">
       <h2>Find bangle size by inside diameter</h2>
       <p>Measure straight across the inside opening of a round bangle that already fits. If you only have a tape measure, measure around the widest part of your hand with your thumb tucked, then enter that number and the bangle’s inside diameter to check the opening. A clasp bracelet uses wrist circumference instead.</p>
-      <p>The opening check assumes a round bangle. For oval or hinged bangles, use the seller’s fit and opening measurements.</p>
+      <p>The opening check assumes a round bangle. For oval or hinged bangles, use the seller’s fit and opening measurements. Sizing a ring rather than a bangle? Print the <a href="/ring-size-guide/print/">printable ring size template</a> at 100% and match the ring’s inside edge to the circle that fits.</p>
     </section>`,
   },
   earring: {
@@ -340,6 +340,11 @@ toolPageOverrides.clothing = {
   intro: toolSeo.clothing.intro,
   lastModified: toolSeo.clothing.lastModified,
   extra: toolSeo.clothing.extra,
+};
+
+toolPageOverrides.bracelet = {
+  lastModified: "2026-12-10",
+  extra: toolSeo.bracelet.extra,
 };
 
 export const strapDropDiagram = `<figure class="measurement-diagram">
