@@ -1,5 +1,6 @@
 import { copyFileSync,mkdirSync,readdirSync,readFileSync,writeFileSync } from "node:fs";
 import { build as bundle } from "esbuild";
+import { analyticsLoader as renderAnalyticsLoader } from "./lib/analytics-tags.mjs";
 import { escapeHtml,lookupAbout,lookupDiscovery,lookupFeedback,lookupMetadata,lookupPage,lookupPages } from "./size-lookup/content.mjs";
 import { kinds,ringSizes } from "./dist/model.mjs";
 import { tryOnTypes } from "./dist/try-on-context.mjs";
@@ -9,7 +10,7 @@ import { acceptableUseContent, supportLink, termsContent } from "./policies.mjs"
 const productionBuild=process.env.NEXT_PUBLIC_BUILD_ENV==="production";
 const analyticsTags=JSON.parse(readFileSync(new URL("./lib/site-config.json",import.meta.url),"utf8")).analyticsTags??{};
 if(productionBuild&&Object.keys(analyticsTags).length)console.log("Analytics tags from lib/site-config.json: "+Object.keys(analyticsTags).join(", "));
-const analyticsLoader='<script type="module" src="/site-analytics.js"></script>';
+const analyticsLoader=renderAnalyticsLoader(productionBuild);
 
 const origin=new URL(process.argv[2]||"https://sizechart2.com").origin;
 const site="Size on Me";
@@ -223,9 +224,5 @@ await bundle({
  format:"esm", splitting:true, jsx:"automatic", minify:true, legalComments:"inline",
  chunkNames:"chunks/[name]-[hash]", define:{"process.env.NODE_ENV":"\"production\""},
 });
-await bundle({
- entryPoints:["site-analytics.mjs"], outfile:"dist/site-analytics.js", bundle:true,
- format:"esm", platform:"browser", minify:true, legalComments:"inline",
- define:{"process.env.NEXT_PUBLIC_BUILD_ENV":JSON.stringify(productionBuild?"production":"")},
-});
+
 await import("./scripts/build-worker.mjs");
