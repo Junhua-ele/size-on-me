@@ -12,6 +12,10 @@
  * Every script address below is a fixed vendor address built from the
  * configured value, except the Plausible script src which is read from the
  * config as-is. Preview and development builds load nothing.
+ *
+ * The same module mirrors the site's own recorded events into Clarity
+ * (reportEventToClarity / installClarityEventBridge), so the owner can open a
+ * Clarity recording from the step the visitor reached.
  */
 import siteConfig from "./lib/site-config.json" with { type: "json" };
 
@@ -101,6 +105,79 @@ function loadPlausible(head, tags) {
   appendScript(head, plausible.src, attributes);
 }
 
+const CLARITY_BRIDGE_FLAG = "__siteClarityEventBridge";
+
+/**
+ * Report one recorded site event to Clarity: an "event" so recordings can be
+ * filtered by what the visitor did, and the same name as the recording's
+ * funnel step. The calls stay literal in the shipped script so they can be
+ * found in the live page; nothing is sent when Clarity is absent (preview, or
+ * no analyticsTags.clarity).
+ */
+export function reportEventToClarity(name) {
+  if (typeof window === "undefined") return;
+  if (typeof name !== "string" || !name) return;
+  try {
+    window.clarity?.("event", name);
+    window.clarity?.("set", "funnel_step", name);
+  } catch {
+    // Measurement must never break the page's own event reporting.
+  }
+}
+
+function bridgedEventQueue(queue) {
+  return new Proxy(queue, {
+    get(target, property, receiver) {
+      if (property === "push") {
+        return function push(...items) {
+          for (const item of items) {
+            if (item && typeof item === "object") reportEventToClarity(item.name);
+          }
+          return Array.prototype.push.apply(target, items);
+        };
+      }
+      const value = Reflect.get(target, property, receiver);
+      return typeof value === "function" ? value.bind(target) : value;
+    },
+  });
+}
+
+/**
+ * The site's one event helper records every event by pushing
+ * {name, path, at} to window.__shipsiteEvents before it POSTs it to
+ * /api/_site/events. Mirroring that queue into Clarity therefore reports
+ * exactly the events the helper records, once each, and leaves the POST and
+ * its payload untouched. The queue object is kept as-is for the rest of the
+ * page: it is still the same array, only its push reports first.
+ */
+export function installClarityEventBridge() {
+  if (typeof window === "undefined") return false;
+  if (!isProductionBuild()) return false;
+  if (window[CLARITY_BRIDGE_FLAG]) return false;
+
+  let queue = bridgedEventQueue(
+    Array.isArray(window.__shipsiteEvents) ? window.__shipsiteEvents : [],
+  );
+  try {
+    Object.defineProperty(window, "__shipsiteEvents", {
+      configurable: true,
+      enumerable: true,
+      get() {
+        return queue;
+      },
+      set(value) {
+        const next = Array.isArray(value) ? value : [];
+        if (next === queue) return;
+        queue = bridgedEventQueue(next);
+      },
+    });
+  } catch {
+    return false;
+  }
+  window[CLARITY_BRIDGE_FLAG] = true;
+  return true;
+}
+
 export function installAnalyticsTags(config = siteConfig) {
   if (typeof window === "undefined" || typeof document === "undefined") return false;
   if (!isProductionBuild()) return false;
@@ -121,5 +198,6 @@ export function installAnalyticsTags(config = siteConfig) {
 }
 
 installAnalyticsTags();
+installClarityEventBridge();
 
 export default installAnalyticsTags;
