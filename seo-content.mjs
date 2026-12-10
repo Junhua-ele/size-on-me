@@ -275,11 +275,11 @@ export const toolSeo = {
     description: "Compare handbag sizes on the same body reference. Enter bag dimensions, strap drop or total strap length to preview crossbody or shoulder fit.",
   },
   clothing: {
-    intro: "Enter your height and a garment’s length to estimate where the hem will fall. Compare dresses, tops, skirts or pants using the measurement point listed by the retailer.",
-    title: "Clothing Length Visualizer, a garment sizer",
+    intro: "The clothing length visualizer is a dress length chart you can read at your own height: enter a dress, top, skirt or trouser length from the listing and the diagram marks the hem. The 110 cm dress used here lands about 30 cm below the knee at 160 cm and about 23 cm below it at 175 cm.",
+    title: "Clothing Length Visualizer: Dress Length Chart by Height",
     h1: "Clothing length visualizer, a garment sizer",
-    lastModified: "2026-12-05",
-    description: "Preview dress length by height and see where the hem lands. Compare lengths for dresses, tops, skirts and pants with this garment sizer.",
+    lastModified: "2026-12-10",
+    description: "See where a 110 cm dress hem falls at 160 cm and 175 cm before you order. Enter your height and the garment length and the clothing length visualizer marks the hem.",
     guide: ["garment-length", "How to measure garment length"],
     extra: `<section class="guides" id="dress-length-by-height">
       <h2>Where will this dress length hit?</h2>
@@ -322,7 +322,7 @@ export const toolSeo = {
     extra: `<section class="guides" id="bangle-inner-diameter">
       <h2>Find bangle size by inside diameter</h2>
       <p>Measure straight across the inside opening of a round bangle that already fits. If you only have a tape measure, measure around the widest part of your hand with your thumb tucked, then enter that number and the bangle’s inside diameter to check the opening. A clasp bracelet uses wrist circumference instead.</p>
-      <p>The opening check assumes a round bangle. For oval or hinged bangles, use the seller’s fit and opening measurements.</p>
+      <p>The opening check assumes a round bangle. For oval or hinged bangles, use the seller’s fit and opening measurements. Sizing a ring rather than a bangle? Print the <a href="/ring-size-guide/print/">printable ring size template</a> at 100% and match the ring’s inside edge to the circle that fits.</p>
     </section>`,
   },
   earring: {
@@ -332,6 +332,19 @@ export const toolSeo = {
       <p><a href="${preview("earring", kinds.earring.demo.slice(0, 2).map(({ diameter }) => ({ diameter })), {})}">Compare the 14 mm and 24 mm hoops</a>.</p>
     </section>`,
   },
+};
+
+toolPageOverrides.clothing = {
+  title: toolSeo.clothing.title,
+  description: toolSeo.clothing.description,
+  intro: toolSeo.clothing.intro,
+  lastModified: toolSeo.clothing.lastModified,
+  extra: toolSeo.clothing.extra,
+};
+
+toolPageOverrides.bracelet = {
+  lastModified: "2026-12-10",
+  extra: toolSeo.bracelet.extra,
 };
 
 export const strapDropDiagram = `<figure class="measurement-diagram">

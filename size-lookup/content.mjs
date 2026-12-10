@@ -15,7 +15,7 @@ export function escapeHtml(value) {
 }
 
 function rich(value = "") {
-  return escapeHtml(value).replace(/\[([^\]]+)\]\((\/about\/|\/contact\/|\/clothing-length-visualizer\/|\/guides\/garment-length\/)\)/g, (_, text, url) =>
+  return escapeHtml(value).replace(/\[([^\]]+)\]\((\/about\/|\/contact\/|\/clothing-length-visualizer\/|\/guides\/garment-length\/|\/ring-size-guide\/print\/)\)/g, (_, text, url) =>
     '<a href="' + (routes[url] || url) + '">' + text + "</a>");
 }
 
@@ -33,6 +33,7 @@ const corrections = {
   "Sizes it covers": "US, UK and EU labels are the common path. The same lookup also shows IT, FR, AU, JP and CN labels.",
   "Clothing, women and men": "The charts cover women’s tops and dresses by bust, waist and hip, and men’s tops by chest and waist.",
   "Jeans and trousers": "Compare jeans waist labels across regions. A US waist 30 corresponds to UK 12, EU 40 and JP 76 in this chart.",
+  "Rings": "Inside diameter and circumference in mm for a ring size you can check with a strip of paper. To check a size at home, print the [printable ring size template](/ring-size-guide/print/) at 100% and lay the ring over the circle that matches its inside diameter.",
   "Run small or run large": "Each listed brand has a sizing note from its published guide. The lookup uses one offset per brand across categories, so check the retailer’s guide for the specific item.",
   "Sources and check dates": "The guidance comes from the brand’s own size chart. The tool shows the date it was checked and links to the published guide. See the [sources and check dates](/about/).",
   "Independence": "Size on Me is an independent reference. Brand names identify the size charts being discussed.",
@@ -245,7 +246,8 @@ export function lookupMetadata(route, origin, brand) {
     "twitter:description": page.description, "twitter:image": image,
     "twitter:image:alt": "Measuring the waist with a tape measure",
   };
-  return Object.entries(tags).map(([key, value]) => '<meta ' + (key.startsWith("og:") ? "property" : "name")
+  return (route === "/size-charts/" ? '<meta property="article:modified_time" content="2026-12-10">' : "")
+    + Object.entries(tags).map(([key, value]) => '<meta ' + (key.startsWith("og:") ? "property" : "name")
     + '="' + key + '" content="' + escapeHtml(value) + '">').join("")
     + '<script type="application/ld+json">' + JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replaceAll("<", "\\u003c") + '</script>';
 }
