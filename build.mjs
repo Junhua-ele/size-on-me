@@ -4,7 +4,7 @@ import { escapeHtml,lookupAbout,lookupDiscovery,lookupFeedback,lookupMetadata,lo
 import { kinds,ringSizes } from "./dist/model.mjs";
 import { tryOnTypes } from "./dist/try-on-context.mjs";
 import { pricingPage } from "./pricing.mjs";
-import { garmentMeasuringGuide, handbagMeasurementConversions, handbagSizeBands, handbagSizeVisualizer, handbagStrapDropTable, homeToolRouting, necklaceLengths, necklaceMeasuringGuide, strapDropDiagram, toolSeo } from "./seo-content.mjs";
+import { garmentMeasuringGuide, handbagMeasurementConversions, handbagSizeBands, handbagSizeVisualizer, handbagStrapDropTable, homeToolRouting, necklaceLengths, necklaceMeasuringGuide, strapDropDiagram, toolPageOverrides, toolSeo } from "./seo-content.mjs";
 import { acceptableUseContent, supportLink, termsContent } from "./policies.mjs";
 const productionBuild=process.env.NEXT_PUBLIC_BUILD_ENV==="production";
 const analyticsTags=JSON.parse(readFileSync(new URL("./lib/site-config.json",import.meta.url),"utf8")).analyticsTags??{};
@@ -102,9 +102,12 @@ for(const [key,k] of Object.entries(kinds)){
  const seo=toolSeo[key]??{};
  const guideLink=seo.guide?`<p><a href="/guides/${seo.guide[0]}/">${seo.guide[1]}</a>.</p>`:"";
  const more='<section class="guides"><h2>Where to measure</h2><p class="muted">'+notes[key]+'</p>'+guideLink+(key==="bag"?'<p>Read the <a href="'+strapGuidePath+'">strap drop measuring guide</a>, including what to measure if the seller lists total strap length.</p>':"")+(key==="ring"?'<div class="reading" style="min-height:0;padding:12px 0"><table class="comparison-table"><caption>US ring size chart by inside diameter</caption><thead><tr><th scope="col">US size</th><th scope="col">Inside diameter (mm)</th></tr></thead><tbody>'+ringSizes.map(([size,mm])=>'<tr><td>'+size+'</td><td>'+mm+'</td></tr>').join("")+'</tbody></table><p>If you measure about 17.3 mm across the inside of a ring that fits, the chart points to about a US size 7. Match the inside edge with the <a href="/ring-size-guide/print/">printable ring size template</a> at 100% scale.</p></div>':"")+'</section>';
- const intro=seo.intro??"Enter dimensions or paste product specs to compare items at the same scale.";
- const extra=key==="bag"?crossbodyExample:seo.extra??"";
- page(link(key),k.title,seo.description??notes[key],studio(k.title,intro,more+extra,k.title),key);
+ const override=toolPageOverrides[key];
+ const intro=override?.intro??seo.intro??"Enter dimensions or paste product specs to compare items at the same scale.";
+ const extra=override?override.extra:key==="bag"?crossbodyExample:seo.extra??"";
+ const pageTitle=override?.title??k.title;
+ const pageH1=override?.h1??k.title;
+ page(link(key),pageTitle,override?.description??seo.description??notes[key],studio(pageH1,intro,more+extra,k.title),key,true,override?.lastModified??"");
 }
 const handbagTables={sizeBands:handbagSizeBands,strapDrop:handbagStrapDropTable,conversions:handbagMeasurementConversions};
 const comparisonTable=({caption,columns,rows})=>'<table class="comparison-table"><caption>'+escapeHtml(caption)+'</caption><thead><tr>'+columns.map(column=>'<th scope="col">'+escapeHtml(column)+'</th>').join("")+'</tr></thead><tbody>'+rows.map(cells=>'<tr>'+cells.map((cell,index)=>index?('<td>'+escapeHtml(cell)+'</td>'):('<th scope="row">'+escapeHtml(cell)+'</th>')).join("")+'</tr>').join("")+'</tbody></table>';
