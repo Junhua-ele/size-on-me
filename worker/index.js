@@ -73,9 +73,8 @@ function contentSecurityPolicy(existing) {
       sawConnect = true;
       return appendSources(directive, sources);
     }
-    // Only widen an img-src that already exists; the vendors' image beacons
-    // need it, but creating one from scratch would break the site's own images.
-    if (name === "img-src") return appendSources(directive, sources);
+    // Analytics scripts and beacons use script-src and connect-src; every
+    // other directive (img-src included) stays exactly as the site set it.
     return directive;
   });
   if (!sawScript) {
