@@ -41,11 +41,15 @@ const workspace=previewTitle=>'<section class="studio" id="studio"><nav class="c
 const profile='<dialog id="profile-dialog"><h2>My measurements</h2><p>Measurements stay in this browser. Use a tape measure for the fields you want to calibrate.</p><div class="fields" id="profile-fields"></div><form method="dialog" class="actions"><button class="solid">Done</button><button type="button" data-action="clear-profile">Clear measurements</button></form></dialog>';
 const sharing='<dialog id="share-dialog"><h2>Share comparison</h2><p>The link includes item measurements and view settings. People with access to this site can open it.</p><label><input type="checkbox" id="include-body" style="width:auto;min-height:0"> Include my measurements</label><label for="share-link" class="wide">Comparison link</label><input type="url" id="share-link" readonly><p id="share-status" role="status"></p><form method="dialog" class="actions"><button type="button" class="solid" data-action="copy">Copy link</button><button>Done</button></form></dialog>';
 // Per-route last-modified dates for pages whose copy or internal links changed
-// in the 2026-12-10 release. Tool pages that already carry a lastModified in
-// seo-content.mjs (clothing, bracelet) keep that value as the source of truth.
+// in the 2026-12-10 release, plus the 2026-12-11 updates to the dress length
+// chart page and the printable ring template. Tool pages that already carry a
+// lastModified in seo-content.mjs (clothing, bracelet) keep that value as the
+// source of truth, so the clothing entry below mirrors it rather than replacing it.
 const routeLastModified={
+ "/dress-length-chart/":"2026-12-11",
+ "/clothing-length-visualizer/":"2026-12-11",
  "/ring-size-guide/":"2026-12-10",
- "/ring-size-guide/print/":"2026-12-10",
+ "/ring-size-guide/print/":"2026-12-11",
  "/size-charts/":"2026-12-10"
 };
 const indexedPages=new Map();
