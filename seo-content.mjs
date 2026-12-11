@@ -275,11 +275,11 @@ export const toolSeo = {
     description: "Compare handbag sizes on the same body reference. Enter bag dimensions, strap drop or total strap length to preview crossbody or shoulder fit.",
   },
   clothing: {
-    intro: "The clothing length visualizer is a dress length chart you can read at your own height: enter a dress, top, skirt or trouser length from the listing and the diagram marks the hem. The 110 cm dress used here lands about 30 cm below the knee at 160 cm and about 23 cm below it at 175 cm.",
-    title: "Clothing Length Visualizer: Dress Length Chart by Height",
-    h1: "Clothing length visualizer, a garment sizer",
-    lastModified: "2026-12-10",
-    description: "See where a 110 cm dress hem falls at 160 cm and 175 cm before you order. Enter your height and the garment length and the clothing length visualizer marks the hem.",
+    intro: "This dress length chart by height shows where mini, knee, midi and maxi hems fall: enter the shoulder-to-hem length from the listing, or measure a dress that fits from the shoulder point straight down to the hem, and the diagram draws that hem on a body at your height. The 110 cm dress used here lands about 30 cm below the knee at 160 cm and about 23 cm below it at 175 cm.",
+    title: "Dress Length Chart by Height: Mini, Knee, Midi and Maxi",
+    h1: "Dress length chart by height: where mini, knee, midi and maxi hems fall",
+    lastModified: "2026-12-11",
+    description: "Dress length chart by height: see where mini, knee, midi and maxi hems land at 160 and 175 cm, and check a shoulder-to-hem measurement against them.",
     guide: ["garment-length", "How to measure garment length"],
     extra: `<section class="guides" id="dress-length-by-height">
       <h2>Where will this dress length hit?</h2>
