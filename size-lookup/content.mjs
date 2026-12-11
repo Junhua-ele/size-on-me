@@ -186,7 +186,7 @@ const lookupContact = lookupPages["/contact/"];
 
 export const lookupPage = '<div class="lookup-content">' + intro(lookupHome)
   + '<div id="size-lookup"><p>Loading the size lookup…</p><noscript><p>Enable JavaScript to calculate a size. Reference tables are below.</p></noscript></div>'
-  + '<nav class="lookup-jumps" aria-label="Size chart references"><a href="#category-tables">Reference tables</a><a href="/size-charts/about/">Sources and method</a><a href="#visual-references">Visual references</a></nav>'
+  + '<nav class="lookup-jumps" aria-label="Size chart references"><a href="#category-tables">Reference tables</a><a href="/size-charts/about/">Sources and method</a><a href="#visual-references">Visual references</a><a href="/ring-size-guide/print/">Printable ring size template</a></nav>'
   + details(lookupHome) + "</div>";
 
 export const lookupAbout = '<article class="lookup-content lookup-about">' + intro(lookupSources)
