@@ -600,4 +600,22 @@ export const homeToolRouting = {
   ],
 };
 
+export const dressLengthChart = {
+  path: "/dress-length-chart/",
+  title: "Dress length chart: mini, knee, midi and maxi by height in inches and cm",
+  h1: "Dress length chart: mini, knee, midi and maxi by height in inches and cm",
+  description: "Dress length chart for mini, knee, midi and maxi hems by height in inches and cm. A 110 cm (43.3 in) shoulder-to-hem dress lands about 30 cm below the knee at 160 cm and about 23 cm below it at 175 cm.",
+  lastModified: "2026-12-14",
+  body: `<p>Dress length chart for mini, knee, midi and maxi hems by height in inches and cm. The same 110 cm (43.3 in) shoulder-to-hem dress lands about 30 cm below the knee at 160 cm and about 23 cm below the knee at 175 cm. Compare that length on your own height in the <a href="/clothing-length-visualizer/">clothing length visualizer</a>, and read waist-to-hem lengths on the <a href="/skirt-length-chart/">skirt length chart</a>.</p>
+<section class="guides" id="dress-lengths-chart-faq"><h2>Questions about dress length</h2><details><summary>dress lengths chart</summary><p>A dress lengths chart is this dress length chart: mini, knee, midi and maxi hems by height in inches and cm. The 110 cm (43.3 in) shoulder-to-hem example lands about 30 cm below the knee at 160 cm and about 23 cm below the knee at 175 cm. Heels and torso length move that line, so check the listed length on your own height.</p></details></section>`,
+};
+
+export const ringSizeGuidePrintNote = 'If you measure about 17.3 mm across the inside of a ring that fits, the chart points to about a US size 7. Match the inside edge with the <a href="/ring-size-guide/print/">printable ring size template</a> at 100% scale.';
+
+export const sizeChartsPrintLink = '<li><a href="/ring-size-guide/print/">Printable ring size template</a> to check a ring\u2019s inside diameter at 100% scale</li>';
+
+export const jewelryVisualizerLead = '<p>See how a chain falls, how big an earring looks, or how much room there is around your wrist. To check a ring\u2019s inside diameter on paper, use the <a href="/ring-size-guide/print/">printable ring size template</a> at 100% scale.</p>';
+
+export const ringPrintLinks = '<p>Print at 100% or Actual Size. Measure the calibration line before using the circles. Lay a ring over a circle and align the ring\u2019s inside edge.</p><p>Once the circle fits, read the conversion in the <a href="/ring-size-guide/">US ring size guide</a> or check other systems on the <a href="/size-charts/">ring size charts</a>.</p>';
+
 
